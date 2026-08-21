@@ -24,7 +24,7 @@ async function onSubmit() {
       email: email.value,
       password: password.value,
     })
-    await navigateTo(localePath('/app'))
+    await navigateTo(localePath('/panel'))
   } catch (error) {
     errorMessage.value = toMessage(error, 'auth.registerFailed')
   } finally {

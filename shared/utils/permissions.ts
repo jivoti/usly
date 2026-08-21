@@ -77,3 +77,7 @@ export function hasPermission(
 export function isAdminRole(roles: string[]) {
   return roles.some((role) => ADMIN_ROLES.includes(role))
 }
+
+export function canAccessHostPanel(permissions: string[], roles: string[] = []) {
+  return hasPermission(permissions, Permission.EventsWrite, roles) || roles.includes(Role.User)
+}

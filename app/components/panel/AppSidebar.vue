@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { t } = useI18n()
-const { user, logout } = useAuth()
+const { user, logout, isAdmin, isHost } = useAuth()
 const localePath = useLocalePath()
 const catalog = useCatalogLabel()
 
@@ -12,8 +12,8 @@ const props = withDefaults(defineProps<{
 })
 
 const userItems = computed(() => [
-  { to: '/app', label: t('panel.dashboard') },
-  { to: '/app/events', label: t('panel.events') },
+  { to: '/panel', label: t('panel.dashboard') },
+  { to: '/panel/events', label: t('panel.events') },
 ])
 
 const adminItems = computed(() => [
@@ -24,7 +24,7 @@ const items = computed(() => (props.variant === 'admin' ? adminItems.value : use
 
 function isActive(path: string) {
   const localized = localePath(path)
-  if (path === '/app' || path === '/admin') {
+  if (path === '/panel' || path === '/admin') {
     return route.path === localized
   }
 
@@ -55,6 +55,22 @@ async function onLogout() {
       >
         {{ item.label }}
       </NuxtLink>
+      <div v-if="isAdmin && isHost" class="mt-4 border-t border-line pt-3">
+        <NuxtLink
+          v-if="variant === 'user'"
+          :to="localePath('/admin')"
+          class="rounded-sm px-3 py-2.5 text-sm text-ink-soft transition hover:bg-parchment-deep/70"
+        >
+          {{ t('panel.openAdmin') }}
+        </NuxtLink>
+        <NuxtLink
+          v-else
+          :to="localePath('/panel')"
+          class="rounded-sm px-3 py-2.5 text-sm text-ink-soft transition hover:bg-parchment-deep/70"
+        >
+          {{ t('panel.openHost') }}
+        </NuxtLink>
+      </div>
     </nav>
     <div class="border-t border-line px-5 py-4">
       <p class="truncate text-sm">{{ user?.name }}</p>

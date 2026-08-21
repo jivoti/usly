@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { isAdminRole } from '#shared/utils/permissions'
-
 const { t } = useI18n()
-const { user, loaded, refresh } = useAuth()
+const { user, loaded, refresh, isAdmin, isHost } = useAuth()
 
 if (!loaded.value) {
   await refresh()
@@ -21,13 +19,14 @@ if (!loaded.value) {
       <div class="flex items-center gap-1 sm:gap-2">
         <ChromeLocaleSwitch />
         <ChromeThemeSwitch />
-        <UiAppButton
-          v-if="user"
-          variant="outline"
-          :to="isAdminRole(user.roles) ? '/admin' : '/app'"
-        >
-          {{ t('nav.myPanel') }}
-        </UiAppButton>
+        <template v-if="user">
+          <UiAppButton v-if="isHost" variant="outline" to="/panel">
+            {{ t('nav.myPanel') }}
+          </UiAppButton>
+          <UiAppButton v-if="isAdmin" :variant="isHost ? 'ghost' : 'outline'" to="/admin">
+            {{ t('nav.adminPanel') }}
+          </UiAppButton>
+        </template>
         <template v-else>
           <UiAppButton to="/login" variant="ghost">{{ t('nav.login') }}</UiAppButton>
           <UiAppButton to="/register">{{ t('nav.start') }}</UiAppButton>

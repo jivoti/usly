@@ -15,7 +15,8 @@
     "invite": "Invitation",
     "login": "Sign in",
     "start": "Get started",
-    "myPanel": "My panel"
+    "myPanel": "My panel",
+    "adminPanel": "Admin panel"
   },
   "chrome": {
     "language": "Language",
@@ -96,6 +97,8 @@
   "panel": {
     "host": "Event host",
     "admin": "Administration",
+    "openHost": "Host panel",
+    "openAdmin": "Admin panel",
     "dashboard": "Dashboard",
     "events": "Events",
     "overview": "Overview",

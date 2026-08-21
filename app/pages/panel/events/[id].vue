@@ -17,6 +17,6 @@ const route = useRoute()
       <br>
       {{ t('panel.workspaceHint') }}
     </p>
-    <UiAppButton class="mt-8" to="/app/events" variant="outline">{{ t('panel.backToList') }}</UiAppButton>
+    <UiAppButton class="mt-8" to="/panel/events" variant="outline">{{ t('panel.backToList') }}</UiAppButton>
   </div>
 </template>

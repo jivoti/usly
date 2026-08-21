@@ -7,6 +7,6 @@ export default defineNuxtRouteMiddleware(async () => {
   }
 
   if (user.value) {
-    return navigateTo(localePath(isAdmin.value ? '/admin' : '/app'))
+    return navigateTo(localePath(isAdmin.value ? '/admin' : '/panel'))
   }
 })

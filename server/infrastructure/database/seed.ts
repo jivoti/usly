@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { notInArray } from 'drizzle-orm'
+import { eq, notInArray } from 'drizzle-orm'
 import postgres from 'postgres'
 import {
   EVENT_TYPE_CATALOG,
@@ -139,9 +139,15 @@ async function seed() {
 
   const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? 'admin@usly.local').toLowerCase()
   const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? 'UslyAdmin!2026'
-  const existingUsers = await db.select({ id: users.id }).from(users).limit(1)
+  const [existingAdmin] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, adminEmail))
+    .limit(1)
 
-  if (existingUsers.length === 0) {
+  let adminId = existingAdmin?.id
+
+  if (!adminId) {
     const [admin] = await db
       .insert(users)
       .values({
@@ -150,23 +156,17 @@ async function seed() {
       })
       .returning()
 
+    adminId = admin.id
+
     await db.insert(credentials).values({
       userId: admin.id,
       passwordHash: await bcrypt.hash(adminPassword, 12),
     })
 
-    const superAdmin = roleRows.find((row) => row.slug === Role.SuperAdmin)
     const vipPlan = planRows.find((row) => row.slug === 'vip')
     const freePlan = planRows.find((row) => row.slug === 'free')
-
-    if (superAdmin) {
-      await db.insert(userRoles).values({
-        userId: admin.id,
-        roleId: superAdmin.id,
-      })
-    }
-
     const plan = vipPlan ?? freePlan
+
     if (plan) {
       await db.insert(userEntitlements).values({
         userId: admin.id,
@@ -177,6 +177,23 @@ async function seed() {
     }
 
     console.log(`Seeded admin user: ${adminEmail}`)
+  }
+
+  const superAdmin = roleRows.find((row) => row.slug === Role.SuperAdmin)
+  const userRole = roleRows.find((row) => row.slug === Role.User)
+
+  if (adminId && superAdmin) {
+    await db.insert(userRoles).values({
+      userId: adminId,
+      roleId: superAdmin.id,
+    }).onConflictDoNothing()
+  }
+
+  if (adminId && userRole) {
+    await db.insert(userRoles).values({
+      userId: adminId,
+      roleId: userRole.id,
+    }).onConflictDoNothing()
   }
 
   await client.end()

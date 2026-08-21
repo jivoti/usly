@@ -13,6 +13,6 @@ export default defineNuxtRouteMiddleware(async () => {
   }
 
   if (!hasPermission(user.value.permissions, Permission.AdminAccess, user.value.roles)) {
-    return navigateTo(localePath('/app'))
+    return navigateTo(localePath('/panel'))
   }
 })

@@ -15,7 +15,8 @@
     "invite": "دعوت‌نامه",
     "login": "ورود",
     "start": "شروع کنید",
-    "myPanel": "پنل من"
+    "myPanel": "پنل من",
+    "adminPanel": "پنل مدیریت"
   },
   "chrome": {
     "language": "زبان",
@@ -96,6 +97,8 @@
   "panel": {
     "host": "میزبان رویداد",
     "admin": "پنل مدیریت",
+    "openHost": "پنل میزبان",
+    "openAdmin": "پنل مدیریت",
     "dashboard": "داشبورد",
     "events": "رویدادها",
     "overview": "نمای کلی",

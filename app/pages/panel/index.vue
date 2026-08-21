@@ -31,8 +31,8 @@ const planLimit = computed(() => {
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <UiAppButton to="/app/events/create">{{ t('panel.newEvent') }}</UiAppButton>
-      <UiAppButton to="/app/events" variant="outline">{{ t('panel.allEvents') }}</UiAppButton>
+      <UiAppButton to="/panel/events/create">{{ t('panel.newEvent') }}</UiAppButton>
+      <UiAppButton to="/panel/events" variant="outline">{{ t('panel.allEvents') }}</UiAppButton>
     </div>
 
     <div class="mt-10 grid gap-4 md:grid-cols-3">

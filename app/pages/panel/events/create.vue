@@ -37,7 +37,7 @@ async function onSubmit() {
         scheduledAt: scheduledAt.value ? new Date(scheduledAt.value).toISOString() : null,
       },
     })
-    await navigateTo(localePath(`/app/events/${created.id}`))
+    await navigateTo(localePath(`/panel/events/${created.id}`))
   } catch (error) {
     errorMessage.value = toMessage(error, 'panel.createFailed')
   } finally {
@@ -86,7 +86,7 @@ async function onSubmit() {
         <UiAppButton type="submit" :disabled="pending">
           {{ pending ? t('panel.createPending') : t('panel.createSubmit') }}
         </UiAppButton>
-        <UiAppButton to="/app/events" variant="ghost">{{ t('panel.cancel') }}</UiAppButton>
+        <UiAppButton to="/panel/events" variant="ghost">{{ t('panel.cancel') }}</UiAppButton>
       </div>
     </form>
   </div>

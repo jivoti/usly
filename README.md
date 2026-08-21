@@ -17,7 +17,7 @@ npm run dev
 ```
 
 - سایت: http://localhost:3000
-- پنل میزبان: `/app`
+- پنل میزبان: `/panel`
 - پنل مدیریت: `/admin`
 - دعوت عمومی: `/i/:token`
 

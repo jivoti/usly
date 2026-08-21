@@ -21,7 +21,7 @@ async function onSubmit() {
 
   try {
     const actor = await login(email.value, password.value)
-    await navigateTo(localePath(isAdminRole(actor.roles) ? '/admin' : '/app'))
+    await navigateTo(localePath(isAdminRole(actor.roles) ? '/admin' : '/panel'))
   } catch (error) {
     errorMessage.value = toMessage(error, 'auth.loginFailed')
   } finally {

@@ -1,5 +1,5 @@
 import type { AuthUser, ApiSuccess } from '#shared/types/api'
-import { isAdminRole } from '#shared/utils/permissions'
+import { canAccessHostPanel, isAdminRole } from '#shared/utils/permissions'
 
 export function useAuth() {
   const user = useState<AuthUser | null>('auth.user', () => null)
@@ -47,5 +47,10 @@ export function useAuth() {
     register,
     logout,
     isAdmin: computed(() => (user.value ? isAdminRole(user.value.roles) : false)),
+    isHost: computed(() => (
+      user.value
+        ? canAccessHostPanel(user.value.permissions, user.value.roles)
+        : false
+    )),
   }
 }
