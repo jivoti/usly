@@ -7,6 +7,9 @@ const serverDir = fileURLToPath(new URL('./server', import.meta.url))
 export default defineNuxtConfig({
   compatibilityDate: '2026-08-21',
   devtools: { enabled: true },
+  devServer: {
+    port: 4827,
+  },
   modules: ['@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
   vite: {

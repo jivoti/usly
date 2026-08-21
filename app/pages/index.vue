@@ -18,7 +18,7 @@ const occasions = ['wedding', 'engagement', 'birthday', 'party'] as const
           <p class="text-xs tracking-[0.35em] text-gold">{{ t('home.kicker') }}</p>
           <h1 class="mt-4 font-display text-5xl leading-tight text-ink sm:text-7xl">
             {{ t('home.heroLead') }}
-            <span class="italic text-burgundy">{{ t('home.heroAccent') }}</span>
+            <span class="text-burgundy">{{ t('home.heroAccent') }}</span>
           </h1>
           <OrnamentGoldRule class="my-8 max-w-56" />
           <p class="max-w-xl text-lg leading-9 text-ink-soft">
