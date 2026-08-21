@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs'
 import { drizzle } from 'drizzle-orm/postgres-js'
+import { notInArray } from 'drizzle-orm'
 import postgres from 'postgres'
 import {
   EVENT_TYPE_CATALOG,
@@ -98,18 +99,31 @@ async function seed() {
       .onConflictDoNothing()
   }
 
-  await db
-    .insert(eventTypes)
-    .values(
-      EVENT_TYPE_CATALOG.map((item) => ({
+  for (const item of EVENT_TYPE_CATALOG) {
+    await db
+      .insert(eventTypes)
+      .values({
         slug: item.slug,
         name: item.name,
         description: item.description,
         defaultModules: [...item.defaultModules],
         isActive: true,
-      })),
-    )
-    .onConflictDoNothing()
+      })
+      .onConflictDoUpdate({
+        target: eventTypes.slug,
+        set: {
+          name: item.name,
+          description: item.description,
+          defaultModules: [...item.defaultModules],
+          isActive: true,
+        },
+      })
+  }
+
+  await db
+    .update(eventTypes)
+    .set({ isActive: false })
+    .where(notInArray(eventTypes.slug, EVENT_TYPE_CATALOG.map((item) => item.slug)))
 
   await db
     .insert(moduleDefinitions)

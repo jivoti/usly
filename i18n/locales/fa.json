@@ -56,22 +56,15 @@
     "typesKicker": "OCCASIONS",
     "typesTitle": "هر مناسبت، زبان خودش را دارد",
     "occasions": {
-      "wedding": {
-        "name": "عروسی",
-        "note": "روایت دو نفر"
-      },
-      "engagement": {
-        "name": "نامزدی",
-        "note": "شروع یک فصل"
-      },
-      "birthday": {
-        "name": "تولد",
-        "note": "جشنی صمیمی"
-      },
-      "party": {
-        "name": "مهمانی",
-        "note": "دورهمی خصوصی"
-      }
+      "birthday": { "note": "جشنی صمیمی" },
+      "wedding": { "note": "روایت دو نفر" },
+      "aghd": { "note": "پیوند رسمی" },
+      "gathering": { "note": "شب دوستان" },
+      "gender-reveal": { "note": "لحظه‌ای به‌یادماندنی" },
+      "baby-shower": { "note": "پیشواز نوزاد" },
+      "iftar": { "note": "سفره‌ی افطار" },
+      "conference": { "note": "گردهمایی رسمی" },
+      "seminar": { "note": "نشست تخصصی" }
     },
     "inviteKicker": "THE INVITATION",
     "inviteTitle": "لینکی که مثل کارت دعوت می‌ماند",
@@ -172,11 +165,15 @@
   },
   "catalog": {
     "eventTypes": {
+      "birthday": "جشن تولد",
       "wedding": "عروسی",
-      "birthday": "تولد",
-      "party": "مهمانی",
-      "engagement": "نامزدی",
-      "custom": "سفارشی"
+      "aghd": "عقد",
+      "gathering": "دورهمی",
+      "gender-reveal": "تعیین جنسیت",
+      "baby-shower": "بیبی‌شاور",
+      "iftar": "افطاری",
+      "conference": "همایش",
+      "seminar": "سمینار"
     },
     "plans": {
       "free": "رایگان",

@@ -56,22 +56,15 @@
     "typesKicker": "OCCASIONS",
     "typesTitle": "Each occasion has its own voice",
     "occasions": {
-      "wedding": {
-        "name": "Wedding",
-        "note": "A story of two"
-      },
-      "engagement": {
-        "name": "Engagement",
-        "note": "A new chapter"
-      },
-      "birthday": {
-        "name": "Birthday",
-        "note": "A warm gathering"
-      },
-      "party": {
-        "name": "Party",
-        "note": "A private evening"
-      }
+      "birthday": { "note": "A warm celebration" },
+      "wedding": { "note": "A story of two" },
+      "aghd": { "note": "The marriage ceremony" },
+      "gathering": { "note": "An evening with friends" },
+      "gender-reveal": { "note": "A moment to remember" },
+      "baby-shower": { "note": "Welcome, little one" },
+      "iftar": { "note": "An iftar gathering" },
+      "conference": { "note": "A formal assembly" },
+      "seminar": { "note": "A focused session" }
     },
     "inviteKicker": "THE INVITATION",
     "inviteTitle": "A link that still feels like a card",
@@ -172,11 +165,15 @@
   },
   "catalog": {
     "eventTypes": {
-      "wedding": "Wedding",
       "birthday": "Birthday",
-      "party": "Party",
-      "engagement": "Engagement",
-      "custom": "Custom"
+      "wedding": "Wedding",
+      "aghd": "Nikah",
+      "gathering": "Gathering",
+      "gender-reveal": "Gender reveal",
+      "baby-shower": "Baby shower",
+      "iftar": "Iftar",
+      "conference": "Conference",
+      "seminar": "Seminar"
     },
     "plans": {
       "free": "Free",

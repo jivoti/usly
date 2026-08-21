@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { EVENT_TYPE_CATALOG } from '#shared/utils/event-catalog'
+
 const { t } = useI18n()
 
 useSeoMeta({
@@ -7,7 +9,7 @@ useSeoMeta({
 })
 
 const steps = ['define', 'shape', 'send'] as const
-const occasions = ['wedding', 'engagement', 'birthday', 'party'] as const
+const occasions = EVENT_TYPE_CATALOG.map((item) => item.slug)
 </script>
 
 <template>
@@ -70,13 +72,13 @@ const occasions = ['wedding', 'engagement', 'birthday', 'party'] as const
           <h2 class="mt-3 font-display text-4xl">{{ t('home.typesTitle') }}</h2>
         </div>
       </div>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <article
           v-for="item in occasions"
           :key="item"
           class="paper-panel px-5 py-8"
         >
-          <h3 class="font-display text-2xl">{{ t(`home.occasions.${item}.name`) }}</h3>
+          <h3 class="font-display text-2xl">{{ t(`catalog.eventTypes.${item}`) }}</h3>
           <p class="mt-2 text-sm text-ink-muted">{{ t(`home.occasions.${item}.note`) }}</p>
         </article>
       </div>
