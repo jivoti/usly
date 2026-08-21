@@ -5,9 +5,8 @@ defineProps<{
   error: NuxtError
 }>()
 
-const message = computed(() => {
-  return 'این صفحه در دسترس نیست یا دیگر وجود ندارد.'
-})
+const { t } = useI18n()
+useDocumentChrome()
 </script>
 
 <template>
@@ -16,8 +15,8 @@ const message = computed(() => {
       <OrnamentCornerFrame />
       <p class="font-display text-6xl text-gold">{{ error.statusCode }}</p>
       <OrnamentGoldRule class="mx-auto my-6 max-w-40" />
-      <p class="text-ink-soft">{{ error.statusMessage || message }}</p>
-      <UiAppButton class="mt-8" to="/">بازگشت به خانه</UiAppButton>
+      <p class="text-ink-soft">{{ error.statusMessage || t('error.unavailable') }}</p>
+      <UiAppButton class="mt-8" to="/">{{ t('error.home') }}</UiAppButton>
     </div>
   </div>
 </template>

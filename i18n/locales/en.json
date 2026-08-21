@@ -1,0 +1,191 @@
+{
+  "brand": {
+    "name": "Usly",
+    "mark": "Invitation"
+  },
+  "seo": {
+    "homeTitle": "Usly | Refined online invitations",
+    "homeDescription": "Create an event, send the invitation, and welcome guests with a warm, formal story.",
+    "inviteFallbackTitle": "Invitation | Usly",
+    "inviteFallbackDescription": "You are invited."
+  },
+  "nav": {
+    "how": "How it works",
+    "types": "Occasions",
+    "invite": "Invitation",
+    "login": "Sign in",
+    "start": "Get started",
+    "myPanel": "My panel"
+  },
+  "chrome": {
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "home": {
+    "kicker": "FANTASY CLASSIC",
+    "heroLead": "Every invitation,",
+    "heroAccent": "a story",
+    "heroBody": "Usly is for hosts who want a wedding, birthday, or gathering to arrive as a refined online invitation: formal, warm, and never childish.",
+    "ctaCreate": "Create an event",
+    "ctaHostLogin": "Host sign in",
+    "cardEyebrow": "You are invited",
+    "cardMeta": "FRIDAY EVENING",
+    "cardQuote": "The evening is incomplete without you.",
+    "cardNote": "Time, place, and RSVP — one page, in your name.",
+    "howKicker": "HOW IT WORKS",
+    "howTitle": "Three steps to a complete invitation",
+    "steps": {
+      "define": {
+        "index": "01",
+        "title": "Define the event",
+        "text": "A wedding, birthday, gathering, or anything else. The shared core is ready; occasion-specific details come later."
+      },
+      "shape": {
+        "index": "02",
+        "title": "Shape the invitation",
+        "text": "Message, time, place, and modules such as RSVP or a guestbook. The tone stays calm and formal."
+      },
+      "send": {
+        "index": "03",
+        "title": "Send the link",
+        "text": "Guests open a single link. No extra app, no clutter. Only your invitation."
+      }
+    },
+    "typesKicker": "OCCASIONS",
+    "typesTitle": "Each occasion has its own voice",
+    "occasions": {
+      "wedding": {
+        "name": "Wedding",
+        "note": "A story of two"
+      },
+      "engagement": {
+        "name": "Engagement",
+        "note": "A new chapter"
+      },
+      "birthday": {
+        "name": "Birthday",
+        "note": "A warm gathering"
+      },
+      "party": {
+        "name": "Party",
+        "note": "A private evening"
+      }
+    },
+    "inviteKicker": "THE INVITATION",
+    "inviteTitle": "A link that still feels like a card",
+    "inviteBody": "Guests open a page that feels handmade: quiet type, gold detail, and real tools such as RSVP. You host; Usly holds the story.",
+    "inviteCta": "Create your first event"
+  },
+  "footer": {
+    "blurb": "An invitation worthy of the occasion: formal, warm, and memorable."
+  },
+  "auth": {
+    "loginTitle": "Host sign in",
+    "loginSubtitle": "Return to your events.",
+    "loginSubmit": "Sign in",
+    "loginPending": "Signing in...",
+    "loginFailed": "Sign in failed.",
+    "noAccount": "No account yet?",
+    "registerLink": "Create one",
+    "registerTitle": "Create an account",
+    "registerSubtitle": "Become a host and build your first event.",
+    "registerSubmit": "Get started",
+    "registerPending": "Creating account...",
+    "registerFailed": "Registration failed.",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name"
+  },
+  "panel": {
+    "host": "Event host",
+    "admin": "Administration",
+    "dashboard": "Dashboard",
+    "events": "Events",
+    "overview": "Overview",
+    "logout": "Sign out",
+    "hello": "Hello, {name}",
+    "dashboardKicker": "DASHBOARD",
+    "dashboardBody": "Your events live here. Each one will have a public invitation you can share with guests.",
+    "newEvent": "New event",
+    "allEvents": "All events",
+    "eventCount": "Events",
+    "currentPlan": "Current plan",
+    "planLimit": "Plan limit",
+    "maxEvents": "Up to {count} events",
+    "unlimited": "Unlimited",
+    "eventsKicker": "EVENTS",
+    "loading": "Loading...",
+    "emptyTitle": "No events yet",
+    "emptyBody": "Start with a title and an occasion.",
+    "emptyCta": "Create your first event",
+    "continue": "Continue",
+    "createKicker": "NEW EVENT",
+    "createTitle": "New event",
+    "createBody": "The event type sets default modules. Occasion-specific details will sit on this same event later.",
+    "title": "Title",
+    "eventType": "Event type",
+    "dateOptional": "Date (optional)",
+    "createSubmit": "Create",
+    "createPending": "Saving...",
+    "createFailed": "Could not create the event.",
+    "cancel": "Cancel",
+    "workspaceKicker": "EVENT",
+    "workspaceTitle": "Event workspace",
+    "workspaceBody": "ID: {id}",
+    "workspaceHint": "Custom modules, invitation design, and the guest list will live on this page next.",
+    "backToList": "Back to list"
+  },
+  "admin": {
+    "kicker": "ADMIN",
+    "title": "Admin panel",
+    "body": "Access levels grow from here: users, roles, plans, and oversight of events. Your current roles:",
+    "users": "Users",
+    "usersHint": "Soon: search, suspend, and promote roles.",
+    "roles": "Roles",
+    "rolesHint": "Permissions are already seeded in the database.",
+    "plans": "Plans",
+    "plansHint": "Free and VIP are ready; payments come later."
+  },
+  "invite": {
+    "kicker": "USLY INVITATION",
+    "youAreInvited": "You are invited",
+    "missingTitle": "Invitation unavailable",
+    "missingBody": "This link has expired or is incorrect."
+  },
+  "error": {
+    "unavailable": "This page is unavailable or no longer exists.",
+    "home": "Back home"
+  },
+  "errors": {
+    "generic": "Something went wrong.",
+    "UNAUTHORIZED": "Please sign in to continue.",
+    "FORBIDDEN": "You do not have permission for this.",
+    "NOT_FOUND": "Nothing was found.",
+    "CONFLICT": "This already exists.",
+    "VALIDATION": "The submitted information is invalid.",
+    "PLAN_LIMIT": "Upgrade your plan to use this.",
+    "INTERNAL": "An unexpected error occurred."
+  },
+  "catalog": {
+    "eventTypes": {
+      "wedding": "Wedding",
+      "birthday": "Birthday",
+      "party": "Party",
+      "engagement": "Engagement",
+      "custom": "Custom"
+    },
+    "plans": {
+      "free": "Free",
+      "vip": "VIP"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    }
+  }
+}

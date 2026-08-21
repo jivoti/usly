@@ -1,22 +1,19 @@
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+import { DEFAULT_LOCALE, LOCALES } from './shared/config/locales'
 
 const serverDir = fileURLToPath(new URL('./server', import.meta.url))
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-08-21',
   devtools: { enabled: true },
+  modules: ['@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [tailwindcss()],
   },
   app: {
     head: {
-      htmlAttrs: {
-        lang: 'fa',
-        dir: 'rtl',
-      },
-      title: 'Usly',
       meta: [
         {
           name: 'description',
@@ -24,7 +21,22 @@ export default defineNuxtConfig({
         },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      script: [
+        {
+          src: '/theme-init.js',
+          tagPriority: 'critical',
+        },
+      ],
     },
+  },
+  i18n: {
+    defaultLocale: DEFAULT_LOCALE,
+    strategy: 'prefix_except_default',
+    lazy: true,
+    langDir: 'locales',
+    locales: [...LOCALES],
+    detectBrowserLanguage: false,
+    vueI18n: './i18n.config.ts',
   },
   runtimeConfig: {
     databaseUrl: '',
@@ -35,6 +47,7 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/': { prerender: true },
+    '/en': { prerender: true },
     '/login': { ssr: true },
     '/register': { ssr: true },
     '/app/**': { ssr: false },

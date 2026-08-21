@@ -4,7 +4,10 @@ definePageMeta({
   middleware: 'guest',
 })
 
+const { t } = useI18n()
 const { register } = useAuth()
+const localePath = useLocalePath()
+const toMessage = useApiError()
 const name = ref('')
 const email = ref('')
 const password = ref('')
@@ -21,9 +24,9 @@ async function onSubmit() {
       email: email.value,
       password: password.value,
     })
-    await navigateTo('/app')
+    await navigateTo(localePath('/app'))
   } catch (error) {
-    errorMessage.value = getApiErrorMessage(error, 'ثبت‌نام ناموفق بود.')
+    errorMessage.value = toMessage(error, 'auth.registerFailed')
   } finally {
     pending.value = false
   }
@@ -32,42 +35,42 @@ async function onSubmit() {
 
 <template>
   <div>
-    <h1 class="font-display text-3xl">ایجاد حساب</h1>
-    <p class="mt-2 text-sm text-ink-muted">برای ساخت نخستین رویداد، میزبان شوید.</p>
+    <h1 class="font-display text-3xl">{{ t('auth.registerTitle') }}</h1>
+    <p class="mt-2 text-sm text-ink-muted">{{ t('auth.registerSubtitle') }}</p>
     <form class="mt-8 space-y-4" @submit.prevent="onSubmit">
-      <UiAppField label="نام">
+      <UiAppField :label="t('auth.name')">
         <input
           v-model="name"
           required
           minlength="2"
-          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm outline-none focus:border-gold"
+          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm text-ink outline-none focus:border-gold"
         >
       </UiAppField>
-      <UiAppField label="ایمیل">
+      <UiAppField :label="t('auth.email')">
         <input
           v-model="email"
           type="email"
           required
-          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm outline-none focus:border-gold"
+          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm text-ink outline-none focus:border-gold"
         >
       </UiAppField>
-      <UiAppField label="رمز عبور">
+      <UiAppField :label="t('auth.password')">
         <input
           v-model="password"
           type="password"
           required
           minlength="8"
-          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm outline-none focus:border-gold"
+          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm text-ink outline-none focus:border-gold"
         >
       </UiAppField>
       <p v-if="errorMessage" class="text-sm text-burgundy">{{ errorMessage }}</p>
       <UiAppButton type="submit" block :disabled="pending">
-        {{ pending ? 'در حال ثبت...' : 'شروع کنید' }}
+        {{ pending ? t('auth.registerPending') : t('auth.registerSubmit') }}
       </UiAppButton>
     </form>
     <p class="mt-6 text-center text-sm text-ink-muted">
-      قبلاً حساب دارید؟
-      <NuxtLink to="/login" class="text-burgundy">ورود</NuxtLink>
+      {{ t('auth.hasAccount') }}
+      <NuxtLink :to="localePath('/login')" class="text-burgundy">{{ t('auth.loginLink') }}</NuxtLink>
     </p>
   </div>
 </template>

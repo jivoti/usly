@@ -5,7 +5,7 @@ export async function api<T>(url: string, options?: Parameters<typeof $fetch>[1]
   return response.data
 }
 
-export function getApiErrorMessage(error: unknown, fallback = 'خطایی رخ داد.') {
+export function getApiErrorMessage(error: unknown, fallback = 'Something went wrong.') {
   const candidate = error as {
     data?: { data?: { message?: string }; message?: string }
     statusMessage?: string

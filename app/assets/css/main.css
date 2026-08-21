@@ -8,37 +8,99 @@
   --font-sans: "Vazirmatn Variable", "Vazirmatn", sans-serif;
   --font-display: "Amiri", ui-serif, serif;
 
-  --color-ink: #161210;
-  --color-ink-soft: #2c261f;
-  --color-ink-muted: #6b6156;
-  --color-parchment: #f4ede1;
-  --color-parchment-deep: #e7dcc8;
-  --color-ivory: #fbf7f0;
-  --color-gold: #b8956a;
-  --color-gold-bright: #d4b896;
-  --color-burgundy: #6e2c3a;
-  --color-burgundy-deep: #4a1d28;
-  --color-sage: #3f4a42;
-  --color-line: rgb(22 18 16 / 0.12);
+  --color-parchment: var(--usly-parchment);
+  --color-parchment-deep: var(--usly-parchment-deep);
+  --color-ivory: var(--usly-ivory);
+  --color-ink: var(--usly-ink);
+  --color-ink-soft: var(--usly-ink-soft);
+  --color-ink-muted: var(--usly-ink-muted);
+  --color-gold: var(--usly-gold);
+  --color-gold-bright: var(--usly-gold-bright);
+  --color-burgundy: var(--usly-burgundy);
+  --color-burgundy-deep: var(--usly-burgundy-deep);
+  --color-sage: var(--usly-sage);
+  --color-line: var(--usly-line);
+  --color-inverse: var(--usly-inverse);
+  --color-on-inverse: var(--usly-on-inverse);
+  --color-on-accent: var(--usly-on-accent);
+  --color-on-gold: var(--usly-on-gold);
+}
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --usly-parchment: #f4ede1;
+  --usly-parchment-deep: #e7dcc8;
+  --usly-ivory: #fbf7f0;
+  --usly-ink: #161210;
+  --usly-ink-soft: #2c261f;
+  --usly-ink-muted: #6b6156;
+  --usly-gold: #b8956a;
+  --usly-gold-bright: #d4b896;
+  --usly-burgundy: #6e2c3a;
+  --usly-burgundy-deep: #4a1d28;
+  --usly-sage: #3f4a42;
+  --usly-line: rgb(22 18 16 / 0.12);
+  --usly-inverse: #161210;
+  --usly-on-inverse: #f4ede1;
+  --usly-on-accent: #fbf7f0;
+  --usly-on-gold: #161210;
+  --usly-glow-gold: rgb(184 149 106 / 0.12);
+  --usly-glow-wine: rgb(110 44 58 / 0.06);
+  --usly-paper-from: rgb(251 247 240 / 0.92);
+  --usly-paper-to: rgb(244 237 225 / 0.96);
+  --usly-paper-border: rgb(22 18 16 / 0.08);
+  --usly-paper-inset: rgb(255 255 255 / 0.7);
+  --usly-paper-shadow: rgb(22 18 16 / 0.08);
+  --usly-selection: rgb(184 149 106 / 0.28);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --usly-parchment: #12100e;
+  --usly-parchment-deep: #1c1915;
+  --usly-ivory: #1a1714;
+  --usly-ink: #f4ede1;
+  --usly-ink-soft: #e4d8c6;
+  --usly-ink-muted: #b3a494;
+  --usly-gold: #c9a978;
+  --usly-gold-bright: #e0c49a;
+  --usly-burgundy: #8d3a4b;
+  --usly-burgundy-deep: #6e2c3a;
+  --usly-sage: #8b9a90;
+  --usly-line: rgb(244 237 225 / 0.12);
+  --usly-inverse: #070605;
+  --usly-on-inverse: #f4ede1;
+  --usly-on-accent: #fbf7f0;
+  --usly-on-gold: #161210;
+  --usly-glow-gold: rgb(201 169 120 / 0.14);
+  --usly-glow-wine: rgb(141 58 75 / 0.12);
+  --usly-paper-from: rgb(28 25 21 / 0.94);
+  --usly-paper-to: rgb(22 19 16 / 0.96);
+  --usly-paper-border: rgb(224 196 154 / 0.14);
+  --usly-paper-inset: rgb(255 255 255 / 0.04);
+  --usly-paper-shadow: rgb(0 0 0 / 0.35);
+  --usly-selection: rgb(201 169 120 / 0.32);
 }
 
 html {
-  background: var(--color-parchment);
-  color: var(--color-ink);
+  background: var(--usly-parchment);
+  color: var(--usly-ink);
 }
 
 body {
   font-family: var(--font-sans);
   background:
-    radial-gradient(1200px 500px at 80% -10%, rgb(184 149 106 / 0.12), transparent 55%),
-    radial-gradient(900px 420px at -10% 20%, rgb(110 44 58 / 0.06), transparent 50%),
-    var(--color-parchment);
+    radial-gradient(1200px 500px at 80% -10%, var(--usly-glow-gold), transparent 55%),
+    radial-gradient(900px 420px at -10% 20%, var(--usly-glow-wine), transparent 50%),
+    var(--usly-parchment);
   min-height: 100vh;
+  color: var(--usly-ink);
 }
 
 ::selection {
-  background: rgb(184 149 106 / 0.28);
-  color: var(--color-ink);
+  background: var(--usly-selection);
+  color: var(--usly-ink);
 }
 
 h1,
@@ -49,12 +111,11 @@ h3,
 }
 
 .paper-panel {
-  background:
-    linear-gradient(180deg, rgb(251 247 240 / 0.92), rgb(244 237 225 / 0.96));
-  border: 1px solid rgb(22 18 16 / 0.08);
+  background: linear-gradient(180deg, var(--usly-paper-from), var(--usly-paper-to));
+  border: 1px solid var(--usly-paper-border);
   box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.7) inset,
-    0 24px 60px rgb(22 18 16 / 0.08);
+    0 1px 0 var(--usly-paper-inset) inset,
+    0 24px 60px var(--usly-paper-shadow);
 }
 
 .gold-hairline {
@@ -63,6 +124,15 @@ h3,
     to left,
     transparent,
     rgb(184 149 106 / 0.75),
+    transparent
+  );
+}
+
+html[data-theme="dark"] .gold-hairline {
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgb(201 169 120 / 0.8),
     transparent
   );
 }

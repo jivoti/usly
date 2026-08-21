@@ -18,6 +18,7 @@ export async function getPublicInvitation(token: string): Promise<PublicInvitati
       venueName: events.venueName,
       venueAddress: events.venueAddress,
       typeName: eventTypes.name,
+      typeSlug: eventTypes.slug,
     })
     .from(invitations)
     .innerJoin(events, eq(invitations.eventId, events.id))
@@ -35,6 +36,7 @@ export async function getPublicInvitation(token: string): Promise<PublicInvitati
     message: row.message,
     event: {
       title: row.eventTitle,
+      typeSlug: row.typeSlug,
       typeName: row.typeName,
       scheduledAt: row.scheduledAt?.toISOString() ?? null,
       venueName: row.venueName,

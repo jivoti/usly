@@ -41,6 +41,7 @@ export interface PublicInvitation {
   message: string | null
   event: {
     title: string
+    typeSlug: string
     typeName: string
     scheduledAt: string | null
     venueName: string | null

@@ -12,22 +12,32 @@ withDefaults(defineProps<{
   disabled: false,
 })
 
+const localePath = useLocalePath()
+
 const classes = {
   primary:
-    'bg-burgundy text-ivory hover:bg-burgundy-deep border-burgundy',
+    'bg-burgundy text-on-accent hover:bg-burgundy-deep border-burgundy',
   gold:
-    'bg-gold text-ink hover:bg-gold-bright border-gold',
+    'bg-gold text-on-gold hover:bg-gold-bright border-gold',
   ghost:
     'bg-transparent text-ink hover:bg-parchment-deep/60 border-transparent',
   outline:
     'bg-transparent text-ink hover:bg-ivory border-line',
+}
+
+function localized(to?: string) {
+  if (!to || to.startsWith('#') || to.startsWith('http')) {
+    return to
+  }
+
+  return localePath(to)
 }
 </script>
 
 <template>
   <NuxtLink
     v-if="to"
-    :to="to"
+    :to="localized(to)"
     class="inline-flex items-center justify-center rounded-sm border px-5 py-2.5 text-sm tracking-wide transition-colors"
     :class="[classes[variant], block ? 'w-full' : '']"
   >

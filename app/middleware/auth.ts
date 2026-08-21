@@ -1,4 +1,5 @@
 export default defineNuxtRouteMiddleware(async () => {
+  const localePath = useLocalePath()
   const { user, loaded, refresh } = useAuth()
 
   if (!loaded.value) {
@@ -6,6 +7,6 @@ export default defineNuxtRouteMiddleware(async () => {
   }
 
   if (!user.value) {
-    return navigateTo('/login')
+    return navigateTo(localePath('/login'))
   }
 })

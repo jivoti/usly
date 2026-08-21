@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const route = useRoute()
+const { t } = useI18n()
 const { user, logout } = useAuth()
+const localePath = useLocalePath()
+const catalog = useCatalogLabel()
 
 const props = withDefaults(defineProps<{
   variant?: 'user' | 'admin'
@@ -8,56 +11,65 @@ const props = withDefaults(defineProps<{
   variant: 'user',
 })
 
-const userItems = [
-  { to: '/app', label: 'داشبورد' },
-  { to: '/app/events', label: 'رویدادها' },
-]
+const userItems = computed(() => [
+  { to: '/app', label: t('panel.dashboard') },
+  { to: '/app/events', label: t('panel.events') },
+])
 
-const adminItems = [
-  { to: '/admin', label: 'نمای کلی' },
-]
+const adminItems = computed(() => [
+  { to: '/admin', label: t('panel.overview') },
+])
 
-const items = computed(() => (props.variant === 'admin' ? adminItems : userItems))
+const items = computed(() => (props.variant === 'admin' ? adminItems.value : userItems.value))
 
 function isActive(path: string) {
+  const localized = localePath(path)
   if (path === '/app' || path === '/admin') {
-    return route.path === path
+    return route.path === localized
   }
 
-  return route.path.startsWith(path)
+  return route.path.startsWith(localized)
 }
 
 async function onLogout() {
   await logout()
-  await navigateTo('/')
+  await navigateTo(localePath('/'))
 }
 </script>
 
 <template>
-  <aside class="flex h-full flex-col border-l border-line bg-ivory/80">
+  <aside class="flex h-full flex-col border-e border-line bg-ivory/80">
     <div class="px-5 py-6">
       <BrandUslyLogo compact />
       <p class="mt-2 text-[11px] tracking-[0.2em] text-ink-muted">
-        {{ variant === 'admin' ? 'پنل مدیریت' : 'میزبان رویداد' }}
+        {{ variant === 'admin' ? t('panel.admin') : t('panel.host') }}
       </p>
     </div>
     <nav class="flex flex-1 flex-col gap-1 px-3">
       <NuxtLink
         v-for="item in items"
         :key="item.to"
-        :to="item.to"
+        :to="localePath(item.to)"
         class="rounded-sm px-3 py-2.5 text-sm transition"
-        :class="isActive(item.to) ? 'bg-burgundy text-ivory' : 'text-ink-soft hover:bg-parchment-deep/70'"
+        :class="isActive(item.to) ? 'bg-burgundy text-on-accent' : 'text-ink-soft hover:bg-parchment-deep/70'"
       >
         {{ item.label }}
       </NuxtLink>
     </nav>
     <div class="border-t border-line px-5 py-4">
       <p class="truncate text-sm">{{ user?.name }}</p>
-      <p class="truncate text-xs text-ink-muted">{{ user?.plan.name }}</p>
-      <button class="mt-3 text-xs text-burgundy hover:underline" type="button" @click="onLogout">
-        خروج
-      </button>
+      <p class="truncate text-xs text-ink-muted">
+        {{ user ? catalog.plan(user.plan.slug, user.plan.name) : '' }}
+      </p>
+      <div class="mt-3 flex items-center justify-between gap-2">
+        <button class="text-xs text-burgundy hover:underline" type="button" @click="onLogout">
+          {{ t('panel.logout') }}
+        </button>
+        <div class="flex items-center">
+          <ChromeLocaleSwitch />
+          <ChromeThemeSwitch />
+        </div>
+      </div>
     </div>
   </aside>
 </template>
