@@ -57,15 +57,33 @@
     "typesKicker": "OCCASIONS",
     "typesTitle": "هر مناسبت، زبان خودش را دارد",
     "occasions": {
-      "birthday": { "note": "جشنی صمیمی" },
-      "wedding": { "note": "روایت دو نفر" },
-      "aghd": { "note": "پیوند رسمی" },
-      "gathering": { "note": "شب دوستان" },
-      "gender-reveal": { "note": "لحظه‌ای به‌یادماندنی" },
-      "baby-shower": { "note": "پیشواز نوزاد" },
-      "iftar": { "note": "سفره‌ی افطار" },
-      "conference": { "note": "گردهمایی رسمی" },
-      "seminar": { "note": "نشست تخصصی" }
+      "birthday": {
+        "note": "جشنی صمیمی"
+      },
+      "wedding": {
+        "note": "روایت دو نفر"
+      },
+      "aghd": {
+        "note": "پیوند رسمی"
+      },
+      "gathering": {
+        "note": "شب دوستان"
+      },
+      "gender-reveal": {
+        "note": "لحظه‌ای به‌یادماندنی"
+      },
+      "baby-shower": {
+        "note": "پیشواز نوزاد"
+      },
+      "iftar": {
+        "note": "سفره‌ی افطار"
+      },
+      "conference": {
+        "note": "گردهمایی رسمی"
+      },
+      "seminar": {
+        "note": "نشست تخصصی"
+      }
     },
     "inviteKicker": "THE INVITATION",
     "inviteTitle": "لینکی که مثل کارت دعوت می‌ماند",
@@ -99,7 +117,7 @@
     "admin": "پنل مدیریت",
     "openHost": "پنل میزبان",
     "openAdmin": "پنل مدیریت",
-    "dashboard": "داشبورد",
+    "dashboard": "نمای کلی",
     "events": "رویدادها",
     "overview": "نمای کلی",
     "logout": "خروج",
@@ -133,7 +151,104 @@
     "workspaceTitle": "کارگاه رویداد",
     "workspaceBody": "شناسه: {id}",
     "workspaceHint": "ماژول‌های اختصاصی، طراحی دعوت‌نامه و فهرست مهمان‌ها در قدم بعدی روی همین صفحه سوار می‌شوند.",
-    "backToList": "بازگشت به فهرست"
+    "backToList": "بازگشت به فهرست",
+    "overviewKicker": "OVERVIEW",
+    "overviewLead": "از کاری که قدم بعدی‌ست شروع کنید: رویدادهای پیش‌رو، فعالیت واقعی RSVP، و مسیرهای واضح.",
+    "emptyHostTitle": "به Usly خوش آمدید",
+    "emptyHostBody": "رویداد بسازید، دعوت‌نامه را شکل دهید، لینک یکتا را به اشتراک بگذارید و پاسخ حضور را در یک فضای آرام جمع کنید.",
+    "emptyHostCta": "ساخت نخستین رویداد",
+    "emptyHostSteps": {
+      "createTitle": "ساخت رویداد",
+      "createBody": "مناسبت را نام‌گذاری کنید و تاریخ بگذارید. رویداد خانهٔ بقیهٔ کارهاست.",
+      "inviteTitle": "شکل‌دادن دعوت‌نامه",
+      "inviteBody": "پیامی که مهمان از لینک یکتا می‌بیند را تنظیم کنید.",
+      "rsvpTitle": "جمع‌آوری پاسخ",
+      "rsvpBody": "بدون جدول‌های پراکنده ببینید چه کسانی می‌آیند."
+    },
+    "overviewUpcoming": "رویدادهای پیش‌رو",
+    "overviewNoUpcoming": "هنوز رویداد تاریخ‌دار پیش‌رویی نیست. از فهرست رویدادها پیش‌نویس‌ها را مدیریت کنید.",
+    "overviewRsvp": "فعالیت RSVP",
+    "overviewViewRsvp": "مشاهده RSVP",
+    "overviewRecent": "رویدادهای اخیر",
+    "loadError": "بارگذاری رویدادها ممکن نشد. اتصال را بررسی کنید و دوباره تلاش کنید.",
+    "retry": "تلاش دوباره",
+    "nav": {
+      "aria": "ناوبری میزبان",
+      "overview": "نمای کلی",
+      "events": "رویدادها",
+      "templates": "قالب‌ها",
+      "settings": "تنظیمات"
+    },
+    "eventNav": {
+      "aria": "بخش‌های رویداد",
+      "overview": "نمای کلی",
+      "invitation": "دعوت‌نامه",
+      "guests": "مهمان‌ها",
+      "rsvp": "RSVP",
+      "settings": "تنظیمات"
+    },
+    "eventsList": {
+      "lead": "هر رویداد دعوت‌نامه، فهرست مهمان و فضای RSVP خودش را دارد.",
+      "noDate": "تاریخ تعیین نشده",
+      "invitation": "دعوت‌نامه",
+      "rsvpSummary": "{accepted} پذیرش از {total}",
+      "open": "باز کردن رویداد"
+    },
+    "eventDetail": {
+      "managing": "در حال مدیریت این رویداد هستید",
+      "loadError": "این رویداد بارگذاری نشد یا به آن دسترسی ندارید."
+    },
+    "eventOverview": {
+      "infoTitle": "اطلاعات رویداد",
+      "timezone": "منطقه زمانی",
+      "venue": "محل",
+      "description": "توضیحات",
+      "invitationTitle": "دعوت‌نامه",
+      "invitationNone": "هنوز دعوت‌نامه‌ای نیست",
+      "invitationAction": "باز کردن دعوت‌نامه",
+      "guestsTitle": "مهمان‌ها",
+      "guestsHint": "افراد متصل به این رویداد",
+      "guestsAction": "باز کردن مهمان‌ها",
+      "rsvpTitle": "RSVP",
+      "rsvpBreakdown": "{accepted} پذیرش · {pending} در انتظار · {declined} رد · {maybe} شاید",
+      "rsvpEmpty": "هنوز پاسخی ثبت نشده است.",
+      "rsvpAction": "باز کردن RSVP",
+      "actionsTitle": "اقدام‌های سریع"
+    },
+    "placeholders": {
+      "invitationTitle": "سازنده دعوت‌نامه به‌زودی",
+      "invitationBody": "ابزار سفارشی‌سازی و انتشار در فاز بعدی می‌آید. این بخش عمداً یک پوسته است.",
+      "guestsTitle": "مدیریت مهمان به‌زودی",
+      "guestsBody": "افزودن، وارد کردن و سازمان‌دهی مهمان‌ها در فاز بعدی می‌آید.",
+      "rsvpTitle": "مدیریت RSVP به‌زودی",
+      "rsvpBody": "گردش‌کارهای جزئی پاسخ در فاز بعدی می‌آید. خلاصه در نمای کلی رویداد وقتی داده باشد نمایش داده می‌شود.",
+      "eventSettingsTitle": "تنظیمات رویداد به‌زودی",
+      "eventSettingsBody": "ویرایش جزئیات و ترجیحات رویداد در فاز بعدی فعال می‌شود."
+    },
+    "templates": {
+      "kicker": "TEMPLATES",
+      "title": "قالب‌ها",
+      "lead": "نقطه شروع‌های قابل‌استفاده مجدد برای دعوت‌نامه‌های رایج.",
+      "badge": "به‌زودی",
+      "soonTitle": "قالب‌ها در راهند",
+      "soonBody": "می‌توانید از چیدمان‌های آماده‌ی عروسی، تولد و دورهمی شروع کنید — بدون ساختن هر دعوت از صفر. عمداً هنوز چیزی برای کلیک وجود ندارد.",
+      "points": {
+        "stylesTitle": "سبک مناسبت",
+        "stylesBody": "با لحنی شروع کنید که از قبل با جشن هم‌خوان است.",
+        "startTitle": "پیش‌نویس سریع‌تر",
+        "startBody": "اصطکاک صفحه خالی هنگام ساخت دعوت تازه کمتر می‌شود.",
+        "brandTitle": "هنوز صدای شما",
+        "brandBody": "قالب‌ها قابل ویرایش می‌مانند تا دعوت شخصی بماند."
+      },
+      "ctaEvent": "به‌جای آن رویداد بسازید"
+    },
+    "settings": {
+      "kicker": "SETTINGS",
+      "title": "تنظیمات",
+      "lead": "اطلاعات پایه حساب میزبان. ویرایش پروفایل و صورتحساب بعداً می‌آید.",
+      "accountTitle": "حساب",
+      "comingNote": "تغییر رمز، اعلان‌ها و تنظیمات صورتحساب به فاز بعدی موکول شده است."
+    }
   },
   "admin": {
     "kicker": "ADMIN",
@@ -186,6 +301,17 @@
       "draft": "پیش‌نویس",
       "published": "منتشرشده",
       "archived": "بایگانی"
+    },
+    "invitationStatus": {
+      "draft": "پیش‌نویس",
+      "active": "فعال",
+      "closed": "بسته"
+    },
+    "rsvpStatus": {
+      "pending": "در انتظار",
+      "accepted": "پذیرش",
+      "declined": "رد",
+      "maybe": "شاید"
     }
   }
 }

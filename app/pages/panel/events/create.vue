@@ -48,9 +48,11 @@ async function onSubmit() {
 
 <template>
   <div class="max-w-xl">
-    <p class="text-xs tracking-[0.3em] text-gold">{{ t('panel.createKicker') }}</p>
+    <p class="text-xs tracking-[0.2em] text-accent">{{ t('panel.createKicker') }}</p>
+
     <h1 class="mt-2 font-display text-4xl">{{ t('panel.createTitle') }}</h1>
-    <p class="mt-3 text-sm leading-8 text-ink-muted">
+
+    <p class="mt-3 text-sm leading-8 text-foreground-muted">
       {{ t('panel.createBody') }}
     </p>
 
@@ -66,6 +68,7 @@ async function onSubmit() {
           />
         </template>
       </UiAppField>
+
       <UiAppField :label="t('panel.eventType')" required>
         <template #default="{ id, describedBy, required }">
           <UiAppSelect
@@ -80,6 +83,7 @@ async function onSubmit() {
           </UiAppSelect>
         </template>
       </UiAppField>
+
       <UiAppField :label="t('panel.dateOptional')">
         <template #default="{ id, describedBy }">
           <UiAppInput
@@ -90,13 +94,16 @@ async function onSubmit() {
           />
         </template>
       </UiAppField>
+
       <UiAppAlert v-if="errorMessage" tone="danger" role="alert">
         {{ errorMessage }}
       </UiAppAlert>
+
       <div class="flex gap-3">
         <UiAppButton type="submit" :loading="pending">
           {{ pending ? t('panel.createPending') : t('panel.createSubmit') }}
         </UiAppButton>
+
         <UiAppButton to="/panel/events" variant="ghost">{{ t('panel.cancel') }}</UiAppButton>
       </div>
     </form>

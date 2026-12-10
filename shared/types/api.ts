@@ -23,16 +23,34 @@ export interface EventTypeSummary {
   defaultModules: string[]
 }
 
+export interface RsvpSummary {
+  total: number
+  pending: number
+  accepted: number
+  declined: number
+  maybe: number
+}
+
 export interface EventSummary {
   id: string
   title: string
   status: string
   scheduledAt: string | null
+  timezone: string
   type: {
     slug: string
     name: string
   }
+  invitationStatus: string | null
+  rsvp: RsvpSummary
   createdAt: string
+}
+
+export interface EventDetail extends EventSummary {
+  description: string | null
+  venueName: string | null
+  venueAddress: string | null
+  updatedAt: string
 }
 
 export interface PublicInvitation {

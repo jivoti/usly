@@ -3,12 +3,23 @@ import { NotFoundError, ValidationError } from '../../../core/errors'
 import { Permission } from '#shared/utils/permissions'
 import { assertMaxEvents, canUsePremiumModules, requireActor, requirePermission } from '../../access/application/policies'
 import { findEventTypeById } from '../../catalog/application/list-event-types'
-import { countOwnedEvents, createEventRecord, listEventsByOwner } from '../infrastructure/event.repository'
+import {
+  countOwnedEvents,
+  createEventRecord,
+  getOwnedEventDetail,
+  listEventsByOwner,
+} from '../infrastructure/event.repository'
 
 export async function listMyEvents(actor: AppActor | null) {
   const user = requireActor(actor)
   requirePermission(user, Permission.EventsRead)
   return listEventsByOwner(user.id)
+}
+
+export async function getMyEvent(actor: AppActor | null, eventId: string) {
+  const user = requireActor(actor)
+  requirePermission(user, Permission.EventsRead)
+  return getOwnedEventDetail(eventId, user.id)
 }
 
 export async function createEvent(

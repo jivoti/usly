@@ -1,0 +1,23 @@
+# Local Usly Postgres on host port 5433 (does not replace docker-compose.yml).
+# Use when another Postgres already occupies 5432.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: usly-postgres-5433
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: usly
+      POSTGRES_PASSWORD: usly_local_dev
+      POSTGRES_DB: usly
+    ports:
+      - '5433:5432'
+    volumes:
+      - usly_pg_5433:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U usly -d usly']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  usly_pg_5433:

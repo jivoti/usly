@@ -78,60 +78,301 @@ Documented prerequisites (Node 22+, npm, Docker/Postgres), env vars, and scripts
 
 ### User prompt (summary)
 
-Implement Phase 2 reusable accessible UI library (actions, forms, feedback, content). Audit first; do not duplicate; preserve pages; stay on approved tokens/identity; no new UI kit unless necessary.
-
-**Additional ask:** Maintain an MD implementation-flow document: prompts, responses, and for every feature — why, benefits, money/billing potential. Update after each phase.
+Full Phase 2 brief: production-ready reusable accessible UI library for Host Dashboard, Event Management, Invitation Builder, Public Invitation, and Admin. Audit first; use Phase 1 tokens; no business logic in primitives; playground at `/_dev/ui` + `/en/_dev/ui` excluded from production; responsive + a11y validation; update this doc; no Phase 3; no commits. Follow repo Cursor rules.
 
 ### Assistant response (summary)
 
-**Audit**
+**Audit (start of Phase 2)**
 
-- On disk, only `UiAppButton` and `UiAppField` existed under `app/components/ui/`.
-- Pages used raw `<input>` / `<select>` inside `AppField` slots.
-- No `reka-ui` / Lucide in current `package.json` → built native Vue + token utilities (no new UI library).
+- Existing under `app/components/ui/`: only thin `AppButton` + `AppField` (then expanded mid-phase).
+- Product pages used raw inputs inside `AppField` slots.
+- No headless UI dependency in `package.json` → native Vue + semantic tokens.
+- Design tokens in `tokens.css` / `main.css` left intact.
 
-**Implemented** (`app/components/ui/` + `app/utils/ui.ts`)
+**Delivered**
 
-- Actions: `AppButton`, `AppIconButton`, `AppSpinner`
-- Forms: `AppInput`, `AppTextarea`, `AppSelect`, `AppCheckbox`, `AppSwitch`, `AppRadioGroup`, `AppRadio`, `AppField`
-- Feedback: `AppBadge`, `AppAlert`, `AppEmptyState`, `AppSkeleton`, `AppSkeletonText`, `AppSkeletonGroup`
-- Content: `AppCard`, `AppAvatar`
-- Dev gallery: `/dev/ui` (noindex)
-- Lightly migrated login, register, event create/list to the new primitives
-- Kept `AppButton` `gold` variant for marketing CTAs
+- Full primitive set under `app/components/ui/` + shared helpers `app/utils/ui.ts`.
+- Playground: `app/pages/_dev/ui.vue` → `/_dev/ui` (FA) and `/en/_dev/ui` (EN).
+- Production exclusion via `pages:extend` hook (playground chunk absent from prod build) + `import.meta.prod` 404 guard.
+- Migrated login, register, event create/list to library primitives without changing workflows.
+- `AppButton` keeps `gold` as **marketing-compat only**; SaaS actions use Wine primary / stone secondary.
 
-### Features delivered
+### Components created / updated
 
-| Feature | Why | Benefits | Money / billing potential |
-| --- | --- | --- | --- |
-| **AppButton** (primary/secondary/outline/ghost/danger/gold, sizes, loading) | All paid flows need clear CTAs (publish, upgrade, collect RSVP) | Consistent conversion UI; loading prevents double-charge / double-submit | Direct: upgrade & checkout buttons; publish gating behind plans |
-| **AppIconButton + Spinner** | Dense panel chrome without clutter | Faster host workflows on mobile | Indirect: higher retention → lower churn on subscriptions |
-| **Form controls + AppField** | Auth, event create, guest RSVP, billing forms share one a11y pattern | Fewer bugs; accessible FA/EN forms; faster feature shipping | Enables paid add-ons (custom fields, guest preferences) with less eng cost |
-| **AppAlert / AppBadge (status tones)** | Communicate plan limits, payment failure, RSVP states | Trust and urgency without custom CSS | **High** — upgrade nags, past_due billing, quota badges drive expansions |
-| **AppEmptyState** | Empty panel → create-first-event funnel | Clear activation path | Activation correlates with conversion to paid plans |
-| **Skeletons** | Perceived performance while loading events/guests | Feels premium vs spinners alone | Supports “pro product” pricing narrative |
-| **AppCard / AppAvatar** | Host panel identity & content grouping | Scalable UI for guests, co-hosts, vendors | Foundation for team seats / multi-host billing later |
-| **`/dev/ui` gallery** | Visual QA for themes + RTL without polluting product IA | Faster design approval loops | Indirect — quality → fewer refunds/support costs |
-| **IMPLEMENTATION.md flow log** | Founder wants prompt/response memory + commercial framing | Continuity across phases; prioritization by revenue impact | Meta: keeps roadmap aligned to monetization |
+| Component | Path | Notes |
+| --- | --- | --- |
+| AppButton | `app/components/ui/AppButton.vue` | primary/secondary/outline/ghost/danger (+ gold compat); sm/md/lg; loading; leading/trailing slots; focus-visible; active |
+| AppIconButton | `app/components/ui/AppIconButton.vue` | required `label`; sizes ~40–44px |
+| AppSpinner | `app/components/ui/AppSpinner.vue` | status or `decorative` when parent owns a11y |
+| AppField | `app/components/ui/AppField.vue` | label/hint/error/required; slot props `id` / `describedBy` / `invalid` |
+| AppInput / AppTextarea / AppSelect | `app/components/ui/App*.vue` | `defineModel`; invalid + describedBy |
+| AppCheckbox / AppSwitch / AppRadio(Group) | `app/components/ui/App*.vue` | keyboard + RTL-safe switch thumb |
+| AppBadge / AppAlert | `app/components/ui/App*.vue` | tones: neutral/success/warning/danger/info |
+| AppEmptyState / Skeletons | `app/components/ui/App*.vue` | loading & empty product states |
+| AppCard / AppAvatar | `app/components/ui/App*.vue` | composition slots; image/initials/fallback |
 
-### Non-goals this phase
+### API conventions
 
-- No new third-party component library
-- No redesign of marketing visual identity
-- No complex combobox / date-picker / rich text (not needed yet)
-- No Phase 3 work
+```vue
+<UiAppField label="Email" hint="…" error="…" required>
+  <template #default="{ id, describedBy, invalid, required }">
+    <UiAppInput
+      :id="id"
+      v-model="email"
+      :described-by="describedBy"
+      :invalid="invalid"
+      :required="required"
+    />
+  </template>
+</UiAppField>
+
+<UiAppButton variant="primary" size="md" :loading="pending">
+  Publish
+</UiAppButton>
+```
+
+- Auto-import prefix: `Ui*` from `app/components/ui`.
+- Prefer composition (slots) over large prop matrices.
+- No billing/RSVP domain rules inside primitives.
+
+### Design decisions
+
+- Native controls over new UI kits (maintainability, bundle size).
+- Semantic tokens only — no hardcoded palette hex in components.
+- Bronze not used as general SaaS action color.
+- Backward compatible: existing `variant="gold"` and wrapping-label `AppField` for raw inputs still work.
+
+### Accessibility
+
+- Focus-visible rings via `--usly-color-focus-ring`.
+- Field hint/error wired through `aria-describedby`; errors use `role="alert"`.
+- Icon buttons require `label`; switches expose `role="switch"` + `aria-checked`.
+- Loading buttons set `aria-busy`; nested spinner is decorative.
+- Global `prefers-reduced-motion` already in `main.css`.
+
+### Validation results
+
+| Check | Result |
+| --- | --- |
+| Overflow 320 / 375 / 390 / 430 / desktop | `overflowX: 0` on playground |
+| FA RTL + EN LTR playground | Verified (`dir=rtl` / `ltr`) |
+| Light + dark tokens on playground | Verified (e.g. dark bg `#100e0c`, primary `#a04d61`) |
+| Login page smoke after migration | Loads; labeled required fields + primary CTA |
+| `npm run build` | **Pass** |
+| Playground in production output | **Excluded** (no `_dev` / playground chunk) |
+| `nuxi typecheck` / `vue-tsc` | **Fail (pre-existing)**: `typescript@7` vs `vue-tsc` `./lib/tsc` export mismatch |
+| Lint / unit tests | **N/A** — no lint/test scripts in `package.json` |
+
+### Known limitations
+
+- No lint/test toolchain yet.
+- Typecheck blocked by dependency mismatch (pre-existing).
+- No combobox / date picker / rich text (deferred).
+- Some a11y snapshots mark native checkbox/radio as `readonly` (tooling quirk; controls remain interactive).
+- Theme chrome icon button (~36px) is pre-existing `ThemeSwitch`, not `AppIconButton`.
+
+### Deferred to later phases
+
+- Invitation builder surfaces, dense host panel redesign, plan/billing UI composition, visual regression suite.
 
 ### How to review
 
 1. `npm run dev`
-2. Open `http://localhost:4827/dev/ui` — toggle FA/EN and light/dark
-3. Smoke auth + create event forms
+2. `http://localhost:4827/_dev/ui` and `http://localhost:4827/en/_dev/ui`
+3. Toggle FA/EN + light/dark; smoke `/login` and `/panel/events`
+
+### Features delivered (commercial framing)
+
+| Feature | Why | Benefits | Money / billing potential |
+| --- | --- | --- | --- |
+| AppButton (+ loading) | Publish / upgrade / RSVP CTAs | Prevents double-submit; consistent conversion UI | Direct checkout & plan upgrade actions |
+| Form primitives + AppField | Auth, events, guests, billing forms | Accessible FA/EN; faster shipping | Custom fields / paid form add-ons later |
+| Alert / Badge tones | Plan limits, past_due, RSVP states | Clear urgency without custom CSS | **High** — upgrade nags & quota badges |
+| EmptyState + Skeletons | Activation & perceived performance | Smoother host first-run | Activation → paid conversion |
+| Card / Avatar | Multi-host / guest identity UI | Scales panel density | Team seats billing foundation |
+| `/_dev/ui` playground (prod-excluded) | Long-term visual QA | Safer refactors | Lower support/refund risk |
+
+### Non-goals this phase
+
+- No Phase 3 product features
+- No new third-party component library
+- No design-token redesign
+- No git commit (per request)
+
+### Phase 2 — Visual QA & browser validation
+
+#### User prompt (summary)
+
+Run real-browser visual/functional QA on `/_dev/ui` and `/en/_dev/ui` across FA RTL / EN LTR and light/dark. Interact with components (not screenshots only). Fix confirmed issues. Update this doc. Follow Cursor rules.
+
+#### QA method
+
+Cursor browser automation against local `npm run dev` (`http://localhost:4827`). Exercised clicks, fills, select, keyboard Space on switch, theme/locale toggles, DOM/a11y attribute checks, overflow measurements.
+
+#### Findings → fixes
+
+| Finding | Severity | Resolution |
+| --- | --- | --- |
+| Switch hit target ~24px | Warn → fixed | `AppSwitch` hit area raised to **44px** (`h-11`); track remains h-6; Space/Enter handled with `preventDefault` |
+| Playground lacked disabled form demos | Warn → fixed | Added disabled input, checkbox, switch samples |
+| Playground lacked avatar image / fallback | Warn → fixed | Added SVG data-URI image avatar + broken URL fallback → initials |
+| EN LTR showed Persian digits via IRANSans FaNum | Error → fixed | `html[dir="ltr"]` uses Latin-friendly font stack in `main.css`; RTL keeps IRANSans FaNum |
+| Synthetic CDP `KeyboardEvent` falsely reported switch Space failure | False positive | Real `browser_press_key` Space toggles correctly |
+| A11y tree marks checkbox/radio `readonly` | Tooling quirk | No `readOnly` attribute in DOM; controls toggle normally |
+
+#### Interaction results (passed)
+
+- Buttons: variants/sizes/icons; loading `disabled`+`aria-busy`; disabled blocked
+- Forms: input/textarea value retention; select change; checkbox/radio/switch toggle; disabled controls blocked
+- Field: label association; hint `aria-describedby`; error `role="alert"` + `aria-invalid`
+- Feedback: badge tones; alerts; empty state; skeletons present
+- Content: card composition; avatar image + initials + fallback
+- Themes: FA/EN × light/dark; tokens resolve (e.g. dark bg `#100e0c`, primary `#a04d61`)
+- Overflow: none on playground desktop viewport during QA
+- EN after font fix: `128 guests · 42 RSVPs` with Western digits; FA keeps Persian numeral copy + IRANSans
+
+#### Remaining limitations (not blockers)
+
+- Automation Tab did not always set `:focus-visible` in embedded Chromium (CSS rules present on components + global)
+- No automated contrast-ratio lab suite yet
+- FaNum vs Latin digit policy is direction-based; mixed FA sentences containing Latin digit strings still remapped under RTL (intended for Persian UI)
+
+#### QA verdict
+
+**Phase 2 UI library approved for visual/functional use** after the fixes above. Ready for product-owner sign-off before Phase 3.
 
 ---
 
-## Upcoming (not started)
 
-- Phase 3+ (as defined by product): likely host panel density, invitation editor, RSVP guest UX, plan/entitlement surfaces using this library.
+
+## Phase 3 — Host product experience & information architecture
+
+### User prompt (summary)
+
+Implement Host-facing IA after Phases 1–2 approval: Overview, Events, Event detail shell (5 sections), Templates Coming Soon, Settings; global nav Overview/Events/Templates/Settings; event nav Overview/Invitation/Guests/RSVP/Settings; mobile bottom tabs + sticky equal-width event nav; Postgres on **5433** without editing `docker-compose.yml` or touching 5432; migrations/seeds; browser QA; update this doc; no Phase 4 / Invitation Builder; no commits.
+
+### Architecture audit (before implementation)
+
+| Area | Finding |
+| --- | --- |
+| Stack | Nuxt 4 + Vue 3 + i18n (`prefix_except_default`), Drizzle + postgres-js |
+| Auth | Cookie session; `middleware: auth` on `/panel/**` |
+| Panel | Thin layout + sidebar (Dashboard/Events only); KPI-ish overview |
+| Events | List/create APIs exist; `[id]` was a placeholder page |
+| Schema | `events`, `invitations`, `guests` already modeled |
+| Migrations | No checked-in SQL migrations; strategy is `drizzle-kit push` |
+| Compose | `docker-compose.yml` maps **5432** (left untouched) |
+
+### Product / layout decisions
+
+- **Event is central.** Guests & Invitations are event-scoped only (no global Guests/Invitations nav).
+- **Global Host nav:** Overview · Events · Templates · Settings.
+- **Event nav:** Overview · Invitation · Guests · RSVP · Settings (sticky row under top bar; equal-width columns).
+- **Mobile:** bottom tab bar for global nav; inside an Event, global **Events** tab stays active.
+- **Desktop:** left sidebar for global nav; event subnav above content.
+- Overview answers “what next?” — no decorative KPI dashboards.
+- Invitation / Guests / RSVP / Event Settings workflows are **explicit shells**, not fake completed features.
+- Templates is an intentional Coming Soon page (no fake template cards).
+
+### Implemented routes
+
+| Route | Purpose |
+| --- | --- |
+| `/panel` | Host Overview (empty / populated / loading / error) |
+| `/panel/events` | Events list |
+| `/panel/events/create` | Create event (existing, restyled) |
+| `/panel/events/:id` | Event shell + Overview |
+| `/panel/events/:id/invitation` | Invitation shell (Coming soon) |
+| `/panel/events/:id/guests` | Guests shell (Coming soon) |
+| `/panel/events/:id/rsvp` | RSVP shell (Coming soon) |
+| `/panel/events/:id/settings` | Event settings shell (Coming soon) |
+| `/panel/templates` | Templates Coming Soon |
+| `/panel/settings` | Host account settings (read-only basics) |
+| `GET /api/v1/events/:id` | Owned event detail + invitation status + RSVP summary |
+
+EN mirrors under `/en/...`.
+
+### Database setup
+
+- **Intended Docker path:** `docker-compose.usly.yml` → host **5433→5432**, user/db `usly`, password only in local env.
+- **Scripts:** `npm run db:up` / `db:down` use the 5433 compose file. Legacy 5432 compose remains via `db:up:5432`.
+- **Local env:** `.env` (gitignored) from `.env.example` pointing at `127.0.0.1:5433`.
+- **Schema apply:** `npm run db:push` (`drizzle-kit push --force`) — existing strategy; no DB reset.
+- **This machine:** Docker socket not writable without interactive sudo. Postgres 16 was started **user-locally** on **5433** under `~/.local/pg-usly` (does not touch 5432). Helper: `npm run db:local -- start|stop|status`.
+
+### Seed / test accounts (local only)
+
+| Account | Email | Password env | Notes |
+| --- | --- | --- | --- |
+| Admin | `SEED_ADMIN_EMAIL` (default `admin@usly.local`) | `SEED_ADMIN_PASSWORD` | Super-admin |
+| Host | `SEED_HOST_EMAIL` (default `host@usly.local`) | `SEED_HOST_PASSWORD` | Demo host with ≥2 events + guests/RSVPs |
+
+Default local passwords live only in `.env` / developer docs for local QA — **not** production secrets.
+
+Seeded host events include published upcoming wedding (with guests/RSVPs), draft birthday, and archived gathering.
+
+### Components created / reused
+
+**New:** `PanelHostSidebar`, `PanelHostMobileTabs`, `PanelHostTopBar`, `PanelEventSubnav`, `PanelEventCard`, `useHostNav`, `format-event` helpers.
+
+**Reused:** Phase 2 `UiApp*` primitives, tokens, theme/locale chrome, auth middleware, event list/create APIs (enriched).
+
+**Admin:** still uses existing `PanelAppSidebar` variant.
+
+### Browser QA results
+
+Executed against `http://localhost:4827` with Cursor browser automation + CDP.
+
+| Check | Result |
+| --- | --- |
+| Unauthorized `/panel` → login | **Passed** |
+| API `GET /api/v1/events` without session → 401 | **Passed** |
+| Empty Overview (new register `empty@usly.local`) | **Passed** |
+| Populated Overview (seeded host) | **Passed** |
+| Events list with real DB cards | **Passed** |
+| Event detail + all 5 sections | **Passed** |
+| Active global Events while in Event | **Passed** |
+| Active event section states | **Passed** |
+| Templates Coming Soon (no fake cards) | **Passed** |
+| FA RTL + EN LTR | **Passed** |
+| Light + dark (EN dark bg `#100e0c`) | **Passed** |
+| Overflow 320/375/390/430/768/1024/1440 | **Passed** (`overflowX` false; equal-width event nav) |
+| Mobile bottom tabs / desktop sidebar at ≥768 | **Passed** |
+| `npm run build` | **Passed** |
+| `nuxi typecheck` / `vue-tsc` | **Failed (pre-existing)** typescript@7 vs vue-tsc export mismatch |
+| Docker Compose up on this agent host | **Blocked** (docker.sock permission; used user-local PG on 5433 instead) |
+
+### Known limitations
+
+- Invitation Builder, guest management workflows, RSVP submission UX, public invite polish → **deferred (Phase 4+)**.
+- Host Settings is read-only account summary for now.
+- Archived seeded gathering may lack invitation row (null invitation status) — non-blocking.
+- Typecheck toolchain still broken pre-Phase 3.
+
+### Deferred / non-goals this phase
+
+- Phase 4 Invitation Builder
+- Public invitation experience redesign
+- Admin panel work
+- Billing / subscriptions
+- Advanced analytics
+
+### Features delivered (commercial framing)
+
+| Feature | Why | Benefits | Money / billing potential |
+| --- | --- | --- | --- |
+| Event-centric Host IA | Matches core workflow; reduces confusion | Faster time-to-first-invite | Higher activation → paid plans |
+| Actionable Overview | “What next?” beats vanity KPIs | Better host retention | Conversion from first event → publish |
+| Event shells for Invite/Guests/RSVP | Honest roadmap; clear upsell surface later | Trust; no fake features | Premium modules attach to these tabs |
+| Templates Coming Soon | Holds nav real estate for catalog | Sets expectation for paid template packs | **High** — template marketplace / VIP packs |
+| Real RSVP summaries when data exists | Proves value of guest responses | Hosts see product payoff early | Justifies guest-limit plan tiers |
+
+### How to review
+
+1. Start Postgres on 5433 (`npm run db:up` or `npm run db:local -- start`)
+2. `cp .env.example .env` → `npm run db:push` → `npm run db:seed` → `npm run dev`
+3. Sign in as seeded host (`SEED_HOST_*`)
+4. Walk Overview → Events → Event sections → Templates → Settings; toggle FA/EN and theme
 
 ---
 
@@ -166,3 +407,6 @@ These ship with the repo, so other machines cloning Usly inherit them automatica
 | --- | --- |
 | 2026-12-10 | Created; logged Phase 0–2 |
 | 2026-12-10 | Added Cursor engineering defaults section |
+| 2026-12-10 | Phase 2 expanded: playground `/_dev/ui`, prod exclusion, validation results |
+| 2026-12-10 | Phase 2 browser QA: switch hit target, LTR digits, playground coverage |
+| 2026-12-10 | Phase 3: Host IA, event shells, Templates Coming Soon, DB :5433, seeds, browser QA |

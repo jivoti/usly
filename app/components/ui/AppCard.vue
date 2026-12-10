@@ -32,9 +32,11 @@ const paddingClass = {
     >
       <slot name="header" />
     </div>
+
     <div :class="padding === 'none' && ($slots.header || $slots.footer) ? 'px-5' : undefined">
       <slot />
     </div>
+
     <div
       v-if="$slots.footer"
       class="mt-4 border-t border-border pt-3"

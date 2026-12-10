@@ -40,8 +40,17 @@ const slotProps = computed(() => ({
       class="mb-1.5 flex items-baseline gap-1 text-label text-foreground-muted"
     >
       <span>{{ label }}</span>
-      <span v-if="required" class="text-danger" aria-hidden="true">*</span>
-      <span v-if="required" class="sr-only">(required)</span>
+
+      <span
+        v-if="required"
+        class="text-danger"
+        aria-hidden="true"
+      >*</span>
+
+      <span
+        v-if="required"
+        class="sr-only"
+      >(required)</span>
     </span>
 
     <slot v-bind="slotProps" />
@@ -53,6 +62,7 @@ const slotProps = computed(() => ({
     >
       {{ hint }}
     </span>
+
     <span
       v-if="error"
       :id="errorId"

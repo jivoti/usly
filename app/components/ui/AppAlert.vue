@@ -27,6 +27,7 @@ withDefaults(defineProps<{
         >
           <slot name="title">{{ title }}</slot>
         </p>
+
         <div
           class="text-foreground-secondary"
           :class="(title || $slots.title) ? 'mt-1' : undefined"
@@ -34,7 +35,11 @@ withDefaults(defineProps<{
           <slot />
         </div>
       </div>
-      <div v-if="$slots.action" class="shrink-0">
+
+      <div
+        v-if="$slots.action"
+        class="shrink-0"
+      >
         <slot name="action" />
       </div>
     </div>

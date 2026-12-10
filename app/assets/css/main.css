@@ -235,8 +235,18 @@ h3,
 }
 
 /* -------------------------------------------------------------------------- */
-/* RTL — Persian typography                                                   */
+/* Directional typography                                                     */
 /* -------------------------------------------------------------------------- */
+
+/*
+ * IRANSans FaNum remaps Western digits to Persian glyphs. That is correct for
+ * RTL Persian UI, but wrong for English LTR (guest counts, badges, dates).
+ * Keep FaNum on RTL; use a Latin-friendly stack on LTR.
+ */
+html[dir="ltr"] {
+  --usly-font-sans: "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --usly-font-display: "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
+}
 
 [dir="rtl"] {
   letter-spacing: 0;

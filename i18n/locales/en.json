@@ -57,15 +57,33 @@
     "typesKicker": "OCCASIONS",
     "typesTitle": "Each occasion has its own voice",
     "occasions": {
-      "birthday": { "note": "A warm celebration" },
-      "wedding": { "note": "A story of two" },
-      "aghd": { "note": "The marriage ceremony" },
-      "gathering": { "note": "An evening with friends" },
-      "gender-reveal": { "note": "A moment to remember" },
-      "baby-shower": { "note": "Welcome, little one" },
-      "iftar": { "note": "An iftar gathering" },
-      "conference": { "note": "A formal assembly" },
-      "seminar": { "note": "A focused session" }
+      "birthday": {
+        "note": "A warm celebration"
+      },
+      "wedding": {
+        "note": "A story of two"
+      },
+      "aghd": {
+        "note": "The marriage ceremony"
+      },
+      "gathering": {
+        "note": "An evening with friends"
+      },
+      "gender-reveal": {
+        "note": "A moment to remember"
+      },
+      "baby-shower": {
+        "note": "Welcome, little one"
+      },
+      "iftar": {
+        "note": "An iftar gathering"
+      },
+      "conference": {
+        "note": "A formal assembly"
+      },
+      "seminar": {
+        "note": "A focused session"
+      }
     },
     "inviteKicker": "THE INVITATION",
     "inviteTitle": "A link that still feels like a card",
@@ -99,7 +117,7 @@
     "admin": "Administration",
     "openHost": "Host panel",
     "openAdmin": "Admin panel",
-    "dashboard": "Dashboard",
+    "dashboard": "Overview",
     "events": "Events",
     "overview": "Overview",
     "logout": "Sign out",
@@ -133,7 +151,104 @@
     "workspaceTitle": "Event workspace",
     "workspaceBody": "ID: {id}",
     "workspaceHint": "Custom modules, invitation design, and the guest list will live on this page next.",
-    "backToList": "Back to list"
+    "backToList": "Back to list",
+    "overviewKicker": "OVERVIEW",
+    "overviewLead": "Start from what needs attention next: upcoming events, recent activity, and clear next steps.",
+    "emptyHostTitle": "Welcome to Usly",
+    "emptyHostBody": "Create an event, shape its invitation, share a unique link, and collect RSVPs in one calm workspace.",
+    "emptyHostCta": "Create your first event",
+    "emptyHostSteps": {
+      "createTitle": "Create an event",
+      "createBody": "Name the occasion and set a date. The event is the home for everything else.",
+      "inviteTitle": "Shape the invitation",
+      "inviteBody": "Customize the message guests will open from a unique link.",
+      "rsvpTitle": "Collect responses",
+      "rsvpBody": "Track who is coming without spreadsheets or guesswork."
+    },
+    "overviewUpcoming": "Upcoming events",
+    "overviewNoUpcoming": "No upcoming dated events yet. Open Events to manage drafts or add a date.",
+    "overviewRsvp": "RSVP activity",
+    "overviewViewRsvp": "View RSVP",
+    "overviewRecent": "Recent events",
+    "loadError": "Could not load your events. Check your connection and try again.",
+    "retry": "Try again",
+    "nav": {
+      "aria": "Host navigation",
+      "overview": "Overview",
+      "events": "Events",
+      "templates": "Templates",
+      "settings": "Settings"
+    },
+    "eventNav": {
+      "aria": "Event sections",
+      "overview": "Overview",
+      "invitation": "Invitation",
+      "guests": "Guests",
+      "rsvp": "RSVP",
+      "settings": "Settings"
+    },
+    "eventsList": {
+      "lead": "Every event has its own invitation, guest list, and RSVP space.",
+      "noDate": "Date not set",
+      "invitation": "Invitation",
+      "rsvpSummary": "{accepted} accepted of {total}",
+      "open": "Open event"
+    },
+    "eventDetail": {
+      "managing": "You are managing this event",
+      "loadError": "This event could not be loaded or you do not have access."
+    },
+    "eventOverview": {
+      "infoTitle": "Event details",
+      "timezone": "Timezone",
+      "venue": "Venue",
+      "description": "Description",
+      "invitationTitle": "Invitation",
+      "invitationNone": "No invitation yet",
+      "invitationAction": "Open invitation",
+      "guestsTitle": "Guests",
+      "guestsHint": "People linked to this event",
+      "guestsAction": "Open guests",
+      "rsvpTitle": "RSVP",
+      "rsvpBreakdown": "{accepted} accepted · {pending} pending · {declined} declined · {maybe} maybe",
+      "rsvpEmpty": "No RSVP responses yet.",
+      "rsvpAction": "Open RSVP",
+      "actionsTitle": "Quick actions"
+    },
+    "placeholders": {
+      "invitationTitle": "Invitation builder coming soon",
+      "invitationBody": "Customization and publishing tools will live here in a later phase. This section is intentionally a shell.",
+      "guestsTitle": "Guest management coming soon",
+      "guestsBody": "Adding, importing, and organizing guests will arrive in a later phase.",
+      "rsvpTitle": "RSVP management coming soon",
+      "rsvpBody": "Detailed response workflows will arrive in a later phase. Summaries already appear on the event overview when data exists.",
+      "eventSettingsTitle": "Event settings coming soon",
+      "eventSettingsBody": "Editing event details and preferences will be available in a later phase."
+    },
+    "templates": {
+      "kicker": "TEMPLATES",
+      "title": "Templates",
+      "lead": "Reusable invitation starting points for common occasions.",
+      "badge": "Coming soon",
+      "soonTitle": "Templates are on the way",
+      "soonBody": "You will be able to start from curated layouts for weddings, birthdays, and gatherings — without rebuilding every invitation from scratch. Nothing here is clickable yet on purpose.",
+      "points": {
+        "stylesTitle": "Occasion styles",
+        "stylesBody": "Start with a tone that already fits the celebration.",
+        "startTitle": "Faster first draft",
+        "startBody": "Skip blank-page friction when creating a new invitation.",
+        "brandTitle": "Still your voice",
+        "brandBody": "Templates will remain editable so every invite stays personal."
+      },
+      "ctaEvent": "Create an event instead"
+    },
+    "settings": {
+      "kicker": "SETTINGS",
+      "title": "Settings",
+      "lead": "Account basics for your host workspace. Profile editing and billing arrive later.",
+      "accountTitle": "Account",
+      "comingNote": "Password change, notifications, and billing settings are deferred to a later phase."
+    }
   },
   "admin": {
     "kicker": "ADMIN",
@@ -186,6 +301,17 @@
       "draft": "Draft",
       "published": "Published",
       "archived": "Archived"
+    },
+    "invitationStatus": {
+      "draft": "Draft",
+      "active": "Active",
+      "closed": "Closed"
+    },
+    "rsvpStatus": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "maybe": "Maybe"
     }
   }
 }

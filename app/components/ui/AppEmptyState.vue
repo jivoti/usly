@@ -14,18 +14,25 @@ withDefaults(defineProps<{
     >
       <slot name="icon" />
     </div>
+
     <h3 class="font-display text-h3 text-foreground">
       {{ title }}
     </h3>
+
     <p
       v-if="description"
       class="mt-2 max-w-md text-sm leading-relaxed text-foreground-muted"
     >
       {{ description }}
     </p>
-    <div v-if="$slots.action" class="mt-6">
+
+    <div
+      v-if="$slots.action"
+      class="mt-6"
+    >
       <slot name="action" />
     </div>
+
     <slot />
   </div>
 </template>

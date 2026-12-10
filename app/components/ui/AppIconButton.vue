@@ -20,17 +20,18 @@ const props = withDefaults(defineProps<{
 const isDisabled = computed(() => props.disabled || props.loading)
 
 const variantClass: Record<NonNullable<typeof props.variant>, string> = {
-  primary: 'bg-primary text-on-primary hover:bg-primary-hover',
-  secondary: 'bg-secondary text-on-secondary hover:opacity-90',
-  outline: 'bg-transparent text-foreground border border-border hover:bg-surface-muted',
-  ghost: 'bg-transparent text-foreground-muted hover:bg-surface-muted hover:text-foreground',
-  danger: 'bg-danger/10 text-danger hover:bg-danger/20',
+  primary: 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-hover',
+  secondary: 'bg-secondary text-on-secondary hover:opacity-90 active:opacity-80',
+  outline: 'bg-transparent text-foreground border border-border hover:bg-surface-muted active:bg-surface-muted',
+  ghost: 'bg-transparent text-foreground-muted hover:bg-surface-muted hover:text-foreground active:bg-surface-muted',
+  danger: 'bg-danger/10 text-danger hover:bg-danger/20 active:bg-danger/25',
 }
 
+/** md ≈ 40px, lg ≈ 44px touch-friendly target */
 const sizeClass: Record<UiSize, string> = {
   sm: 'size-8',
-  md: 'size-9',
-  lg: 'size-10',
+  md: 'size-10',
+  lg: 'size-11',
 }
 </script>
 
@@ -49,8 +50,17 @@ const sizeClass: Record<UiSize, string> = {
       sizeClass[size],
     )"
   >
-    <UiAppSpinner v-if="loading" size="sm" :label="label" />
-    <span v-else class="inline-flex size-4 items-center justify-center" aria-hidden="true">
+    <UiAppSpinner
+      v-if="loading"
+      size="sm"
+      decorative
+    />
+
+    <span
+      v-else
+      class="inline-flex size-4 items-center justify-center"
+      aria-hidden="true"
+    >
       <slot />
     </span>
   </button>

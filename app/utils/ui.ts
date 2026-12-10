@@ -20,7 +20,7 @@ export type UiSize = 'sm' | 'md' | 'lg'
 export const controlSurfaceClass = cn(
   'w-full rounded-control border border-border bg-surface text-foreground',
   'transition-colors placeholder:text-foreground-muted',
-  'focus-visible:border-focus-ring',
+  'focus-visible:border-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
   'disabled:cursor-not-allowed disabled:opacity-50',
   'aria-invalid:border-danger',
 )

@@ -11,6 +11,18 @@ export default defineNuxtConfig({
     port: 4827,
   },
   modules: ['@nuxtjs/i18n'],
+  hooks: {
+    'pages:extend'(pages) {
+      // Strip Component Playground from production routing/bundles.
+      if (process.env.NODE_ENV !== 'production') return
+      for (let index = pages.length - 1; index >= 0; index -= 1) {
+        const path = pages[index]?.path ?? pages[index]?.file ?? ''
+        if (String(path).includes('/_dev') || String(path).includes('_dev/')) {
+          pages.splice(index, 1)
+        }
+      }
+    },
+  },
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [tailwindcss()],
