@@ -142,7 +142,7 @@ async function seed() {
     .onConflictDoNothing()
 
   const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? 'admin@usly.local').toLowerCase()
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? 'UslyAdmin!2026'
+w  const adminPassword = process.env.SEED_ADMIN_PASSWORD
   const [existingAdmin] = await db
     .select({ id: users.id })
     .from(users)
@@ -152,35 +152,39 @@ async function seed() {
   let adminId = existingAdmin?.id
 
   if (!adminId) {
-    const [admin] = await db
-      .insert(users)
-      .values({
-        email: adminEmail,
-        name: 'مدیر Usly',
-      })
-      .returning()
+    if (!adminPassword || adminPassword.length < 8) {
+      console.warn('Skipping admin seed: set SEED_ADMIN_PASSWORD in .env (min 8 chars).')
+    } else {
+      const [admin] = await db
+        .insert(users)
+        .values({
+          email: adminEmail,
+          name: 'مدیر Usly',
+        })
+        .returning()
 
-    adminId = admin.id
+      adminId = admin.id
 
-    await db.insert(credentials).values({
-      userId: admin.id,
-      passwordHash: await bcrypt.hash(adminPassword, 12),
-    })
-
-    const vipPlan = planRows.find((row) => row.slug === 'vip')
-    const freePlan = planRows.find((row) => row.slug === 'free')
-    const plan = vipPlan ?? freePlan
-
-    if (plan) {
-      await db.insert(userEntitlements).values({
+      await db.insert(credentials).values({
         userId: admin.id,
-        planId: plan.id,
-        status: 'active',
-        source: 'system',
+        passwordHash: await bcrypt.hash(adminPassword, 12),
       })
-    }
 
-    console.log(`Seeded admin user: ${adminEmail}`)
+      const vipPlan = planRows.find((row) => row.slug === 'vip')
+      const freePlan = planRows.find((row) => row.slug === 'free')
+      const plan = vipPlan ?? freePlan
+
+      if (plan) {
+        await db.insert(userEntitlements).values({
+          userId: admin.id,
+          planId: plan.id,
+          status: 'active',
+          source: 'system',
+        })
+      }
+
+      console.log(`Seeded admin user: ${adminEmail}`)
+    }
   }
 
   const superAdmin = roleRows.find((row) => row.slug === Role.SuperAdmin)
@@ -202,7 +206,7 @@ async function seed() {
 
   // --- Demo host + sample events (local product QA) ---
   const hostEmail = (process.env.SEED_HOST_EMAIL ?? 'host@usly.local').toLowerCase()
-  const hostPassword = process.env.SEED_HOST_PASSWORD ?? 'UslyHost!2026'
+  const hostPassword = process.env.SEED_HOST_PASSWORD
   const hostName = process.env.SEED_HOST_NAME ?? 'Host Demo'
 
   const [existingHost] = await db
@@ -214,32 +218,36 @@ async function seed() {
   let hostId = existingHost?.id
 
   if (!hostId) {
-    const [host] = await db
-      .insert(users)
-      .values({
-        email: hostEmail,
-        name: hostName,
-      })
-      .returning()
+    if (!hostPassword || hostPassword.length < 8) {
+      console.warn('Skipping host seed: set SEED_HOST_PASSWORD in .env (min 8 chars).')
+    } else {
+      const [host] = await db
+        .insert(users)
+        .values({
+          email: hostEmail,
+          name: hostName,
+        })
+        .returning()
 
-    hostId = host.id
+      hostId = host.id
 
-    await db.insert(credentials).values({
-      userId: host.id,
-      passwordHash: await bcrypt.hash(hostPassword, 12),
-    })
-
-    const freePlan = planRows.find((row) => row.slug === 'free')
-    if (freePlan) {
-      await db.insert(userEntitlements).values({
+      await db.insert(credentials).values({
         userId: host.id,
-        planId: freePlan.id,
-        status: 'free',
-        source: 'system',
+        passwordHash: await bcrypt.hash(hostPassword, 12),
       })
-    }
 
-    console.log(`Seeded host user: ${hostEmail}`)
+      const freePlan = planRows.find((row) => row.slug === 'free')
+      if (freePlan) {
+        await db.insert(userEntitlements).values({
+          userId: host.id,
+          planId: freePlan.id,
+          status: 'free',
+          source: 'system',
+        })
+      }
+
+      console.log(`Seeded host user: ${hostEmail}`)
+    }
   }
 
   if (hostId && userRole) {
