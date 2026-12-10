@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { EventSummary } from '#shared/types/api'
-import { formatEventDate, hasRsvpActivity, isUpcomingEvent } from '~/utils/format-event'
+import { formatEventSchedule, hasRsvpActivity, isUpcomingEvent } from '~/utils/format-event'
 
 definePageMeta({
   layout: 'panel',
@@ -135,7 +135,12 @@ const isEmpty = computed(() => !pending.value && !error.value && events.value.le
               <p class="mt-1 text-sm text-foreground-muted">
                 {{ catalog.eventType(item.type.slug, item.type.name) }}
                 ·
-                {{ formatEventDate(item.scheduledAt, locale, item.timezone) ?? t('panel.eventsList.noDate') }}
+                {{ formatEventSchedule({
+                  scheduledAt: item.scheduledAt,
+                  hasStartTime: item.hasStartTime,
+                  timezone: item.timezone,
+                  locale,
+                }) ?? t('panel.eventsList.noDate') }}
               </p>
             </div>
 
@@ -201,7 +206,12 @@ const isEmpty = computed(() => !pending.value && !error.value && events.value.le
               <p class="mt-1 text-sm text-foreground-muted">
                 {{ catalog.status(item.status, item.status) }}
                 ·
-                {{ formatEventDate(item.scheduledAt, locale, item.timezone) ?? t('panel.eventsList.noDate') }}
+                {{ formatEventSchedule({
+                  scheduledAt: item.scheduledAt,
+                  hasStartTime: item.hasStartTime,
+                  timezone: item.timezone,
+                  locale,
+                }) ?? t('panel.eventsList.noDate') }}
               </p>
             </div>
 

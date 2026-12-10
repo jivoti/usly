@@ -115,6 +115,7 @@ export async function listEventsByOwner(ownerId: string): Promise<EventSummary[]
       status: events.status,
       scheduledAt: events.scheduledAt,
       timezone: events.timezone,
+      settings: events.settings,
       createdAt: events.createdAt,
       typeSlug: eventTypes.slug,
       typeName: eventTypes.name,
@@ -130,20 +131,25 @@ export async function listEventsByOwner(ownerId: string): Promise<EventSummary[]
     invitationStatusByEventIds(ids),
   ])
 
-  return rows.map((row) => ({
-    id: row.id,
-    title: row.title,
-    status: row.status,
-    scheduledAt: row.scheduledAt?.toISOString() ?? null,
-    timezone: row.timezone,
-    type: {
-      slug: row.typeSlug,
-      name: row.typeName,
-    },
-    invitationStatus: invitationMap.get(row.id) ?? null,
-    rsvp: rsvpMap.get(row.id) ?? emptyRsvp(),
-    createdAt: row.createdAt.toISOString(),
-  }))
+  return rows.map((row) => {
+    const settings = readEventSettings(row.settings)
+
+    return {
+      id: row.id,
+      title: row.title,
+      status: row.status,
+      scheduledAt: row.scheduledAt?.toISOString() ?? null,
+      timezone: row.timezone,
+      hasStartTime: settings.hasStartTime === true,
+      type: {
+        slug: row.typeSlug,
+        name: row.typeName,
+      },
+      invitationStatus: invitationMap.get(row.id) ?? null,
+      rsvp: rsvpMap.get(row.id) ?? emptyRsvp(),
+      createdAt: row.createdAt.toISOString(),
+    }
+  })
 }
 
 export async function getOwnedEventDetail(eventId: string, ownerId: string): Promise<EventDetail> {
@@ -263,6 +269,8 @@ export async function createEventRecord(input: {
       eventId: event.id,
       publicToken: nanoid(12),
       status: 'draft',
+      templateSlug: 'classic-warm',
+      config: {},
     })
 
     return event

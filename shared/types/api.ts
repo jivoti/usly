@@ -37,6 +37,8 @@ export interface EventSummary {
   status: string
   scheduledAt: string | null
   timezone: string
+  /** True only when the host explicitly set a start time (not midnight default). */
+  hasStartTime: boolean
   type: {
     slug: string
     name: string
@@ -51,7 +53,6 @@ export interface EventDetail extends EventSummary {
   venueName: string | null
   venueAddress: string | null
   endsAt: string | null
-  hasStartTime: boolean
   updatedAt: string
 }
 
@@ -61,15 +62,63 @@ export interface EventWriteResult {
   status: string
 }
 
+export interface InvitationTemplateSummary {
+  slug: string
+  layout: string
+  defaultAccent: string
+}
+
+export interface InvitationConfigDto {
+  intro: string | null
+  accent: string
+  showDate: boolean
+  showVenue: boolean
+}
+
+export interface InvitationDetail {
+  id: string
+  eventId: string
+  status: string
+  templateSlug: string
+  titleOverride: string | null
+  message: string | null
+  config: InvitationConfigDto
+  /** Present for host workspace; not a public share action in Phase 5. */
+  publicToken: string
+  updatedAt: string
+  event: {
+    title: string
+    description: string | null
+    typeSlug: string
+    typeName: string
+    scheduledAt: string | null
+    hasStartTime: boolean
+    endsAt: string | null
+    timezone: string
+    venueName: string | null
+    venueAddress: string | null
+  }
+}
+
+export interface InvitationWriteResult {
+  id: string
+  status: string
+  templateSlug: string
+  updatedAt: string
+}
+
 export interface PublicInvitation {
   token: string
   title: string
   message: string | null
+  templateSlug: string
+  config: InvitationConfigDto
   event: {
     title: string
     typeSlug: string
     typeName: string
     scheduledAt: string | null
+    hasStartTime: boolean
     venueName: string | null
     venueAddress: string | null
   }

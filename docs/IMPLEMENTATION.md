@@ -443,7 +443,7 @@ Single-page Event create/edit (no wizard); reuse Phase 3 IA; typed validation; o
 | Invitation status unchanged after UI edit | **Passed** (`draft`) |
 | Create/Edit FA RTL + EN LTR × Light/Dark | **Passed** (screenshots in `docs/qa/phase4-final/`) |
 | Responsive Create+Edit @ 320/375/390/430/768/1024/1440 | **Passed** (no overflow / clipped inputs) |
-| Date-only / start-only / start+end / end-without-start | **Passed** (form + persistence); Overview still shows `00:00` when `hasStartTime=false` — known display limitation |
+| Date-only / start-only / start+end / end-without-start | **Passed** (form + persistence + Host display via `formatEventSchedule`) |
 | Hard reload in automation browser | **Blocked** (session cookie drops); persistence verified after re-login + Settings prefill |
 | Plan limit surface when at max events | **Passed** (observed; free max_events) |
 | `npm run build` | **Passed** |
@@ -453,12 +453,90 @@ Screenshots: `docs/qa/phase4-final/` (`edit|create`-`en|fa`-`light|dark.png`, `c
 
 ### Known limitations / deferred
 
-- Invitation Builder / publish flow (Phase 5).
+- ~~Invitation Builder~~ → Phase 5 (complete for draft builder; publish still deferred).
 - Native localized date picker beyond `input type=date|time`.
 - Timezone picker UI (defaults Asia/Tehran).
-- Overview/list date formatting shows `00:00` for date-only events (`hasStartTime=false`); Settings form correctly leaves start time empty.
+- ~~Overview/list date formatting shows `00:00` for date-only events~~ **Fixed:** `formatEventSchedule` + list `hasStartTime`; date-only omits clock time.
 - Free-plan event quota UX messaging could be richer.
 - Automation hard-reload drops the session cookie in the Cursor browser; SPA navigation keeps the session.
+
+---
+
+## Phase 5 — Invitation Builder (Host draft)
+
+### User prompt (summary)
+
+Host-side Invitation Builder: template selection, invitation-specific content, restrained visual options, live draft preview, save/edit draft; no publish/public share/guest/RSVP; no Phase 6; no commits.
+
+### Architecture audit
+
+| Finding | Decision |
+| --- | --- |
+| Templates are **code-defined** (`shared/utils/invitation-templates.ts`), not DB rows | Keep code registry; three presets: `classic-warm`, `garden-soft`, `modern-ink` |
+| One invitation row created with each Event (`draft` + `publicToken`) | Preserve 1:1 product intent; reads/updates use latest row by `created_at` (no unique constraint yet) |
+| Event facts live on `events`; invitation presentation on `invitations` | Do not duplicate Event facts into templates |
+| Status enum: `draft` / `active` / `closed` | PATCH content **never** changes status — stays Draft |
+| Additive columns `template_slug` + `config` jsonb | Migration `0001_invitation_builder.sql` (IF NOT EXISTS); no `push --force` |
+
+### Domain model
+
+- **Event** → factual name/date/venue.
+- **Template** → layout + default accent (code).
+- **Invitation** → `title_override`, `message`, `template_slug`, typed `config` (`intro`, `accent`, `showDate`, `showVenue`).
+
+### APIs
+
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/api/v1/events/:id/invitation` | Auth + ownership |
+| PATCH | `/api/v1/events/:id/invitation` | Zod `invitationWriteSchema`; draft only |
+| GET | `/api/v1/invitation-templates` | Public list of code templates |
+
+### Frontend
+
+- Overview + builder modes: `app/pages/panel/events/[id]/invitation.vue`
+- Form: `app/components/panel/InvitationBuilder.vue`
+- Shared renderer: `app/components/invitation/InvitationCanvas.vue` (draft banner on host; also used by existing `/i/:token` for active invites only — **no publish UI**)
+- i18n: `panel.invitationBuilder.*` FA/EN
+- `/panel/templates` remains Coming Soon (catalog marketplace deferred)
+
+### Security QA
+
+| Check | Result |
+| --- | --- |
+| Unauth GET invitation | **Passed** (401) |
+| Host A GET/PATCH own | **Passed** |
+| Host B GET/PATCH Host A invitation | **Passed** (404) |
+| Invalid template slug | **Passed** (422) |
+| Repeated PATCH same invitation id | **Passed** |
+| Foreign event id | **Passed** (404 when authenticated) |
+
+### Browser QA
+
+| Scenario | Result |
+| --- | --- |
+| Invitation overview (not Coming Soon); Draft status | **Passed** |
+| Open builder; edit content + template + accent; live preview | **Passed** |
+| Save draft; reload; values persist; Event facts unchanged | **Passed** |
+| Invitation remains `draft` (no publish) | **Passed** |
+| FA RTL + EN LTR × Light/Dark | **Passed** |
+| Responsive 320–1440 (no overflow/clipped) | **Passed** |
+| Regression: Overview, Events, Event Overview, Settings, Templates Coming Soon | **Passed** |
+| `npm run build` | **Passed** |
+| Typecheck | **Failed (pre-existing)** TS7 / vue-tsc |
+
+Screenshots: `docs/qa/phase5-final/`.
+
+### Out of scope (confirmed)
+
+Public Invitation publishing, public URL distribution, Guest management, RSVP workflows, template marketplace, drag-and-drop page builder.
+
+### Known limitations
+
+- No unique DB constraint on `invitations.event_id` yet.
+- Publish / close / share link deferred to a later phase.
+- `expires_at` unused.
+- `/panel/templates` still Coming Soon (separate from per-event builder templates).
 
 ---
 
@@ -498,3 +576,5 @@ These ship with the repo, so other machines cloning Usly inherit them automatica
 | 2026-12-10 | Phase 3: Host IA, event shells, Templates Coming Soon, DB :5433, seeds, browser QA |
 | 2026-12-11 | Phase 4: single-page Event create/edit, draft invitations, PATCH API, QA |
 | 2026-12-11 | Phase 4 final browser QA: Settings UI edit, locale/theme, responsive, date/time |
+| 2026-12-11 | Phase 4: date-only display fix (`hasStartTime` + `formatEventSchedule`) |
+| 2026-12-11 | Phase 5: Host Invitation Builder (draft), templates, preview, QA |

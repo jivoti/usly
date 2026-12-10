@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { EventDetail } from '#shared/types/api'
-import { eventStatusTone, formatEventDate } from '~/utils/format-event'
+import { eventStatusTone, formatEventSchedule } from '~/utils/format-event'
 
 definePageMeta({
   layout: 'panel',
@@ -26,15 +26,13 @@ const dateLabel = computed(() => {
     return ''
   }
 
-  const start = formatEventDate(event.value.scheduledAt, locale.value, event.value.timezone)
-    ?? t('panel.eventsList.noDate')
-
-  if (!event.value.endsAt) {
-    return start
-  }
-
-  const end = formatEventDate(event.value.endsAt, locale.value, event.value.timezone)
-  return end ? `${start} – ${end}` : start
+  return formatEventSchedule({
+    scheduledAt: event.value.scheduledAt,
+    endsAt: event.value.endsAt,
+    hasStartTime: event.value.hasStartTime,
+    timezone: event.value.timezone,
+    locale: locale.value,
+  }) ?? t('panel.eventsList.noDate')
 })
 
 provide('hostEvent', event)

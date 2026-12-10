@@ -225,6 +225,71 @@
       "eventSettingsTitle": "Event settings coming soon",
       "eventSettingsBody": "Editing event details and preferences will be available in a later phase."
     },
+    "invitationBuilder": {
+      "overviewTitle": "Invitation",
+      "overviewLead": "Prepare how this event is presented. Saving keeps the invitation as a draft — nothing is published yet.",
+      "builderTitle": "Invitation builder",
+      "builderLead": "Choose a template, adjust invitation-specific copy, and preview the draft.",
+      "openBuilder": "Open builder",
+      "backToOverview": "Back to overview",
+      "statusLabel": "Publication status",
+      "templateLabel": "Selected template",
+      "headlineLabel": "Display headline",
+      "updatedLabel": "Last saved",
+      "loadError": "This invitation could not be loaded or you do not have access.",
+      "save": "Save draft",
+      "saving": "Saving…",
+      "saveSuccess": "Invitation draft saved.",
+      "saveFailed": "Could not save the invitation draft.",
+      "unsaved": "Unsaved changes",
+      "savedState": "All changes saved",
+      "unsavedConfirm": "You have unsaved invitation changes. Leave without saving?",
+      "draftNote": "This invitation stays in Draft. Publishing and public links arrive in a later phase.",
+      "previewTitle": "Draft preview",
+      "previewLabel": "Invitation draft preview",
+      "previewHint": "Uses Event facts for date and venue. Headline and message are invitation-specific.",
+      "draftPreview": "Draft preview",
+      "selected": "Selected",
+      "headline": "Invitation headline",
+      "headlineHint": "Optional. Leave blank to use the Event name.",
+      "intro": "Welcome line",
+      "introHint": "Optional short line under “You are invited”.",
+      "introPlaceholder": "e.g. Join us for an evening of celebration",
+      "message": "Invitation message",
+      "messageHint": "Invitation-specific wording. Does not change Event description.",
+      "messagePlaceholder": "A warm note for your guests…",
+      "accent": "Accent color",
+      "showDate": "Show event date in the invitation",
+      "showVenue": "Show venue in the invitation",
+      "sections": {
+        "template": "Template",
+        "templateHint": "Presentation layout only — Event facts stay on the Event.",
+        "content": "Invitation content",
+        "contentHint": "Display values for this invitation. They do not edit the Event record.",
+        "visual": "Visual options",
+        "visualHint": "Restrained accents that stay readable in light and dark themes."
+      },
+      "accents": {
+        "bronze": "Bronze",
+        "wine": "Wine",
+        "stone": "Stone",
+        "forest": "Forest"
+      },
+      "templates": {
+        "classicWarm": {
+          "name": "Classic warm",
+          "description": "Centered paper layout with a soft accent wash."
+        },
+        "gardenSoft": {
+          "name": "Garden soft",
+          "description": "Gentle dashed frame suited to outdoor celebrations."
+        },
+        "modernInk": {
+          "name": "Modern ink",
+          "description": "Clean typography with a bold accent rule."
+        }
+      }
+    },
     "templates": {
       "kicker": "TEMPLATES",
       "title": "Templates",

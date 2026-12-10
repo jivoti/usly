@@ -1,15 +1,22 @@
 import { relations } from 'drizzle-orm'
-import { integer, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
+import { integer, jsonb, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
 import { invitationStatusEnum, rsvpStatusEnum } from './enums'
 import { events } from './events'
+import type { InvitationConfig } from '#shared/types/invitation-config'
+import { DEFAULT_INVITATION_TEMPLATE_SLUG } from '#shared/utils/invitation-templates'
 
 export const invitations = pgTable('invitations', {
   id: uuid('id').primaryKey().defaultRandom(),
   eventId: uuid('event_id').notNull().references(() => events.id, { onDelete: 'cascade' }),
   publicToken: varchar('public_token', { length: 32 }).notNull().unique(),
-  status: invitationStatusEnum('status').notNull().default('active'),
+  /** Draft by default — publication remains an independent later workflow. */
+  status: invitationStatusEnum('status').notNull().default('draft'),
   titleOverride: varchar('title_override', { length: 160 }),
   message: varchar('message', { length: 2000 }),
+  templateSlug: varchar('template_slug', { length: 64 })
+    .notNull()
+    .default(DEFAULT_INVITATION_TEMPLATE_SLUG),
+  config: jsonb('config').$type<InvitationConfig>().notNull().default({}),
   expiresAt: timestamp('expires_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),

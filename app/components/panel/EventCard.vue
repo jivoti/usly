@@ -2,7 +2,7 @@
 import type { EventSummary } from '#shared/types/api'
 import {
   eventStatusTone,
-  formatEventDate,
+  formatEventSchedule,
   hasRsvpActivity,
   invitationTone,
 } from '~/utils/format-event'
@@ -16,8 +16,12 @@ const localePath = useLocalePath()
 const catalog = useCatalogLabel()
 
 const dateLabel = computed(() =>
-  formatEventDate(props.event.scheduledAt, locale.value, props.event.timezone)
-  ?? t('panel.eventsList.noDate'),
+  formatEventSchedule({
+    scheduledAt: props.event.scheduledAt,
+    hasStartTime: props.event.hasStartTime,
+    timezone: props.event.timezone,
+    locale: locale.value,
+  }) ?? t('panel.eventsList.noDate'),
 )
 
 const rsvpLabel = computed(() => {

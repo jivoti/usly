@@ -1,9 +1,15 @@
 import type { RsvpSummary } from '#shared/types/api'
 
+export type FormatEventDateOptions = {
+  /** When false, omit clock time (date-only events must not show midnight). */
+  includeTime?: boolean
+}
+
 export function formatEventDate(
   iso: string | null | undefined,
   locale: string,
   timeZone = 'Asia/Tehran',
+  options: FormatEventDateOptions = {},
 ): string | null {
   if (!iso) {
     return null
@@ -14,11 +20,46 @@ export function formatEventDate(
     return null
   }
 
+  const includeTime = options.includeTime === true
+
   return new Intl.DateTimeFormat(locale === 'fa' ? 'fa-IR' : 'en-GB', {
     dateStyle: 'medium',
-    timeStyle: 'short',
+    ...(includeTime ? { timeStyle: 'short' as const } : {}),
     timeZone,
   }).format(date)
+}
+
+/**
+ * Host-facing schedule label: date only when `hasStartTime` is false;
+ * never fabricates an end time.
+ */
+export function formatEventSchedule(input: {
+  scheduledAt: string | null | undefined
+  endsAt?: string | null | undefined
+  hasStartTime?: boolean
+  timezone?: string
+  locale: string
+}): string | null {
+  const timeZone = input.timezone ?? 'Asia/Tehran'
+  const hasStartTime = input.hasStartTime === true
+
+  const start = formatEventDate(input.scheduledAt, input.locale, timeZone, {
+    includeTime: hasStartTime,
+  })
+
+  if (!start) {
+    return null
+  }
+
+  if (!hasStartTime || !input.endsAt) {
+    return start
+  }
+
+  const end = formatEventDate(input.endsAt, input.locale, timeZone, {
+    includeTime: true,
+  })
+
+  return end ? `${start} – ${end}` : start
 }
 
 export function isUpcomingEvent(iso: string | null | undefined, now = Date.now()) {
