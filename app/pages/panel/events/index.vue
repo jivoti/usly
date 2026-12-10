@@ -23,30 +23,43 @@ const events = computed(() => data.value?.data ?? [])
       <UiAppButton to="/panel/events/create">{{ t('panel.newEvent') }}</UiAppButton>
     </div>
 
-    <div v-if="pending" class="mt-10 text-sm text-ink-muted">{{ t('panel.loading') }}</div>
+    <UiAppSkeletonGroup v-if="pending" class="mt-10">
+      <UiAppSkeleton height="4.5rem" />
+      <UiAppSkeleton height="4.5rem" />
+      <UiAppSkeleton height="4.5rem" />
+    </UiAppSkeletonGroup>
 
-    <div v-else-if="events.length === 0" class="mt-10 paper-panel px-6 py-12 text-center">
-      <p class="font-display text-2xl">{{ t('panel.emptyTitle') }}</p>
-      <p class="mt-2 text-sm text-ink-muted">{{ t('panel.emptyBody') }}</p>
-      <UiAppButton class="mt-6" to="/panel/events/create">{{ t('panel.emptyCta') }}</UiAppButton>
-    </div>
+    <UiAppCard v-else-if="events.length === 0" class="mt-10" padding="none">
+      <UiAppEmptyState
+        :title="t('panel.emptyTitle')"
+        :description="t('panel.emptyBody')"
+      >
+        <template #action>
+          <UiAppButton to="/panel/events/create">{{ t('panel.emptyCta') }}</UiAppButton>
+        </template>
+      </UiAppEmptyState>
+    </UiAppCard>
 
     <div v-else class="mt-8 grid gap-4">
       <NuxtLink
         v-for="item in events"
         :key="item.id"
         :to="localePath(`/panel/events/${item.id}`)"
-        class="paper-panel flex items-center justify-between px-5 py-5 transition hover:border-gold/40"
+        class="block"
       >
-        <div>
-          <h2 class="font-display text-2xl">{{ item.title }}</h2>
-          <p class="mt-1 text-sm text-ink-muted">
-            {{ catalog.eventType(item.type.slug, item.type.name) }}
-            ·
-            {{ catalog.status(item.status, item.status) }}
-          </p>
-        </div>
-        <span class="text-xs text-gold">{{ t('panel.continue') }}</span>
+        <UiAppCard class="flex items-center justify-between transition hover:border-accent/40">
+          <div>
+            <h2 class="font-display text-2xl">{{ item.title }}</h2>
+            <p class="mt-1 text-sm text-foreground-muted">
+              {{ catalog.eventType(item.type.slug, item.type.name) }}
+              ·
+              <UiAppBadge class="ms-1 align-middle">
+                {{ catalog.status(item.status, item.status) }}
+              </UiAppBadge>
+            </p>
+          </div>
+          <span class="text-xs text-accent">{{ t('panel.continue') }}</span>
+        </UiAppCard>
       </NuxtLink>
     </div>
   </div>

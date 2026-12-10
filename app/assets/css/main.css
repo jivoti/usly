@@ -2,10 +2,50 @@
 @import "./tokens.css";
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "IRANSans", Tahoma, sans-serif;
-  --font-display: "IRANSans", Tahoma, sans-serif;
+/* -------------------------------------------------------------------------- */
+/* Tailwind v4 theme bridge                                                   */
+/* -------------------------------------------------------------------------- */
 
+@theme {
+  --font-sans: var(--usly-font-sans);
+  --font-display: var(--usly-font-display);
+
+  /* Semantic colors (preferred for new UI) */
+  --color-primary: var(--usly-color-primary);
+  --color-primary-hover: var(--usly-color-primary-hover);
+  --color-primary-muted: var(--usly-color-primary-muted);
+  --color-on-primary: var(--usly-color-on-primary);
+
+  --color-accent: var(--usly-color-accent);
+  --color-accent-hover: var(--usly-color-accent-hover);
+  --color-accent-muted: var(--usly-color-accent-muted);
+  --color-on-accent-token: var(--usly-color-on-accent);
+
+  --color-secondary: var(--usly-color-secondary);
+  --color-on-secondary: var(--usly-color-on-secondary);
+
+  --color-background: var(--usly-color-bg);
+  --color-surface: var(--usly-color-surface);
+  --color-surface-muted: var(--usly-color-surface-muted);
+  --color-surface-elevated: var(--usly-color-surface-elevated);
+
+  --color-border: var(--usly-color-border);
+  --color-border-strong: var(--usly-color-border-strong);
+
+  --color-foreground: var(--usly-color-text);
+  --color-foreground-secondary: var(--usly-color-text-secondary);
+  --color-foreground-muted: var(--usly-color-text-muted);
+  --color-foreground-inverse: var(--usly-color-text-inverse);
+
+  --color-success: var(--usly-color-success);
+  --color-warning: var(--usly-color-warning);
+  --color-danger: var(--usly-color-danger);
+  --color-info: var(--usly-color-info);
+
+  --color-focus-ring: var(--usly-color-focus-ring);
+  --color-overlay: var(--usly-color-overlay);
+
+  /* Compat colors — existing product classes */
   --color-parchment: var(--usly-parchment);
   --color-parchment-deep: var(--usly-parchment-deep);
   --color-ivory: var(--usly-ivory);
@@ -22,47 +62,220 @@
   --color-on-inverse: var(--usly-on-inverse);
   --color-on-accent: var(--usly-on-accent);
   --color-on-gold: var(--usly-on-gold);
+
+  /* Spacing (4px base) — use as spacing-usly-* or via CSS vars */
+  --spacing-usly-1: var(--usly-space-1);
+  --spacing-usly-2: var(--usly-space-2);
+  --spacing-usly-3: var(--usly-space-3);
+  --spacing-usly-4: var(--usly-space-4);
+  --spacing-usly-5: var(--usly-space-5);
+  --spacing-usly-6: var(--usly-space-6);
+  --spacing-usly-8: var(--usly-space-8);
+  --spacing-usly-10: var(--usly-space-10);
+  --spacing-usly-12: var(--usly-space-12);
+  --spacing-usly-16: var(--usly-space-16);
+
+  /* Radius */
+  --radius-control: var(--usly-radius-control);
+  --radius-card: var(--usly-radius-card);
+  --radius-overlay: var(--usly-radius-overlay);
+  --radius-sm: var(--usly-radius-control);
+  --radius-md: var(--usly-radius-card);
+  --radius-lg: var(--usly-radius-overlay);
+
+  /* Shadows */
+  --shadow-sm: var(--usly-shadow-sm);
+  --shadow-md: var(--usly-shadow-md);
+  --shadow-lg: var(--usly-shadow-lg);
+
+  /* Motion */
+  --default-transition-duration: var(--usly-duration-normal);
+  --default-transition-timing-function: var(--usly-ease-standard);
+  --ease-standard: var(--usly-ease-standard);
+  --ease-emphasized: var(--usly-ease-emphasized);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Base                                                                       */
+/* -------------------------------------------------------------------------- */
+
 html {
-  background: var(--usly-parchment);
-  color: var(--usly-ink);
+  background: var(--usly-color-bg);
+  color: var(--usly-color-text);
   font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-sans);
-  background:
-    radial-gradient(1200px 500px at 80% -10%, var(--usly-glow-gold), transparent 55%),
-    radial-gradient(900px 420px at -10% 20%, var(--usly-glow-wine), transparent 50%),
-    var(--usly-parchment);
+  font-family: var(--usly-font-sans);
+  font-size: var(--usly-text-body);
+  line-height: var(--usly-leading-body);
+  font-weight: 400;
+  background: var(--usly-color-bg);
+  color: var(--usly-color-text);
   min-height: 100vh;
-  color: var(--usly-ink);
 }
 
 ::selection {
-  background: var(--usly-selection);
-  color: var(--usly-ink);
+  background: var(--usly-color-selection);
+  color: var(--usly-color-text);
 }
 
 h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-display);
+  font-family: var(--usly-font-display);
   font-weight: 700;
   font-style: normal;
+  line-height: var(--usly-leading-heading);
+  letter-spacing: 0;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Typography scale                                                           */
+/* -------------------------------------------------------------------------- */
+
+.text-display {
+  font-family: var(--usly-font-display);
+  font-size: var(--usly-text-display);
+  line-height: var(--usly-leading-display);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.text-h1 {
+  font-family: var(--usly-font-display);
+  font-size: var(--usly-text-h1);
+  line-height: var(--usly-leading-heading);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.text-h2 {
+  font-family: var(--usly-font-display);
+  font-size: var(--usly-text-h2);
+  line-height: var(--usly-leading-heading);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.text-h3 {
+  font-family: var(--usly-font-display);
+  font-size: var(--usly-text-h3);
+  line-height: var(--usly-leading-heading);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.text-body-lg {
+  font-size: var(--usly-text-body-lg);
+  line-height: var(--usly-leading-body);
+  font-weight: 400;
+}
+
+.text-body {
+  font-size: var(--usly-text-body);
+  line-height: var(--usly-leading-body);
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: var(--usly-text-body-sm);
+  line-height: var(--usly-leading-body);
+  font-weight: 400;
+}
+
+.text-caption {
+  font-size: var(--usly-text-caption);
+  line-height: var(--usly-leading-ui);
+  font-weight: 400;
+}
+
+.text-label {
+  font-size: var(--usly-text-label);
+  line-height: var(--usly-leading-ui);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Focus, interaction, disabled                                               */
+/* -------------------------------------------------------------------------- */
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--usly-color-focus-ring);
+  outline-offset: 2px;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Motion                                                                     */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RTL — Persian typography                                                   */
+/* -------------------------------------------------------------------------- */
+
+[dir="rtl"] {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .tracking-tight,
+[dir="rtl"] .tracking-tighter,
+[dir="rtl"] .tracking-wide,
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-widest,
+[dir="rtl"] [class*="tracking-["] {
+  letter-spacing: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Surface utilities                                                          */
+/* -------------------------------------------------------------------------- */
+
 .paper-panel {
-  background: linear-gradient(180deg, var(--usly-paper-from), var(--usly-paper-to));
-  border: 1px solid var(--usly-paper-border);
-  box-shadow:
-    0 1px 0 var(--usly-paper-inset) inset,
-    0 24px 60px var(--usly-paper-shadow);
+  background: var(--usly-color-surface);
+  border: 1px solid var(--usly-color-border);
+  border-radius: var(--usly-radius-card);
+  box-shadow: var(--usly-shadow-md);
 }
 
 .gold-hairline {
   height: 1px;
-  background: linear-gradient(to left, transparent, var(--usly-hairline), transparent);
+  /* Symmetric ends — direction-agnostic for RTL/LTR */
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--usly-color-accent),
+    transparent
+  );
+}
+
+.surface-elevated {
+  background: var(--usly-color-surface-elevated);
+  border: 1px solid var(--usly-color-border);
+  border-radius: var(--usly-radius-overlay);
+  box-shadow: var(--usly-shadow-lg);
 }

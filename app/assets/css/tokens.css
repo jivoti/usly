@@ -1,58 +1,229 @@
+/*
+ * Usly Design Tokens
+ *
+ * Layers:
+ *   1. Primitive palette  — raw brand/neutral/status values (do not use in components)
+ *   2. Semantic tokens    — role-based values that switch with data-theme
+ *   3. Compat aliases     — legacy --usly-* names used by existing product classes
+ */
+
+/* -------------------------------------------------------------------------- */
+/* 1. Primitive palette                                                       */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Stone — cool-warm neutrals (not parchment cream) */
+  --palette-stone-50: #f7f6f4;
+  --palette-stone-100: #efeeeb;
+  --palette-stone-200: #e2e0db;
+  --palette-stone-300: #c9c5be;
+  --palette-stone-400: #9e9890;
+  --palette-stone-500: #736c64;
+  --palette-stone-600: #554f49;
+  --palette-stone-700: #3d3833;
+  --palette-stone-800: #2a2622;
+  --palette-stone-900: #1a1715;
+  --palette-stone-950: #100e0c;
+
+  /* Wine — primary brand */
+  --palette-wine-50: #f9f1f3;
+  --palette-wine-100: #f0dde2;
+  --palette-wine-200: #e0b8c2;
+  --palette-wine-300: #c57d8e;
+  --palette-wine-400: #a04d61;
+  --palette-wine-500: #7a3548;
+  --palette-wine-600: #6b2d3c;
+  --palette-wine-700: #562330;
+  --palette-wine-800: #411a24;
+  --palette-wine-900: #2d1219;
+
+  /* Bronze — accent (invitation moments only) */
+  --palette-bronze-50: #f8f3eb;
+  --palette-bronze-100: #efe4d2;
+  --palette-bronze-200: #ddc7a3;
+  --palette-bronze-300: #c9a978;
+  --palette-bronze-400: #b8956a;
+  --palette-bronze-500: #9a784c;
+  --palette-bronze-600: #7a5e3b;
+  --palette-bronze-700: #5c462c;
+
+  /* Status primitives */
+  --palette-success-500: #2f6b4f;
+  --palette-success-400: #3d8a65;
+  --palette-warning-500: #9a6b2f;
+  --palette-warning-400: #b8843a;
+  --palette-danger-500: #a33b3b;
+  --palette-danger-400: #c04d4d;
+  --palette-info-500: #3a5f7a;
+  --palette-info-400: #4a7896;
+
+  /* Shared non-color scales (theme-independent) */
+  --usly-space-1: 0.25rem;
+  --usly-space-2: 0.5rem;
+  --usly-space-3: 0.75rem;
+  --usly-space-4: 1rem;
+  --usly-space-5: 1.25rem;
+  --usly-space-6: 1.5rem;
+  --usly-space-8: 2rem;
+  --usly-space-10: 2.5rem;
+  --usly-space-12: 3rem;
+  --usly-space-16: 4rem;
+
+  --usly-radius-control: 0.25rem;
+  --usly-radius-card: 0.375rem;
+  --usly-radius-overlay: 0.5rem;
+
+  --usly-duration-fast: 120ms;
+  --usly-duration-normal: 200ms;
+  --usly-duration-slow: 320ms;
+  --usly-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --usly-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  --usly-font-sans: "IRANSans", Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --usly-font-display: "IRANSans", Tahoma, ui-sans-serif, system-ui, sans-serif;
+
+  --usly-text-display: 3rem;
+  --usly-text-h1: 2.25rem;
+  --usly-text-h2: 1.75rem;
+  --usly-text-h3: 1.375rem;
+  --usly-text-body-lg: 1.125rem;
+  --usly-text-body: 1rem;
+  --usly-text-body-sm: 0.875rem;
+  --usly-text-caption: 0.75rem;
+  --usly-text-label: 0.8125rem;
+
+  --usly-leading-display: 1.15;
+  --usly-leading-heading: 1.25;
+  --usly-leading-body: 1.75;
+  --usly-leading-ui: 1.45;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Semantic tokens — light                                                 */
+/* -------------------------------------------------------------------------- */
+
 :root,
 html[data-theme="light"] {
   color-scheme: light;
-  --usly-parchment: #f4ede1;
-  --usly-parchment-deep: #e7dcc8;
-  --usly-ivory: #fbf7f0;
-  --usly-ink: #161210;
-  --usly-ink-soft: #2c261f;
-  --usly-ink-muted: #6b6156;
-  --usly-gold: #b8956a;
-  --usly-gold-bright: #d4b896;
-  --usly-burgundy: #6e2c3a;
-  --usly-burgundy-deep: #4a1d28;
-  --usly-sage: #3f4a42;
-  --usly-line: rgb(22 18 16 / 0.12);
-  --usly-inverse: #161210;
-  --usly-on-inverse: #f4ede1;
-  --usly-on-accent: #fbf7f0;
-  --usly-on-gold: #161210;
-  --usly-glow-gold: rgb(184 149 106 / 0.12);
-  --usly-glow-wine: rgb(110 44 58 / 0.06);
-  --usly-paper-from: rgb(251 247 240 / 0.92);
-  --usly-paper-to: rgb(244 237 225 / 0.96);
-  --usly-paper-border: rgb(22 18 16 / 0.08);
-  --usly-paper-inset: rgb(255 255 255 / 0.7);
-  --usly-paper-shadow: rgb(22 18 16 / 0.08);
-  --usly-selection: rgb(184 149 106 / 0.28);
-  --usly-hairline: rgb(184 149 106 / 0.75);
+
+  --usly-color-primary: var(--palette-wine-600);
+  --usly-color-primary-hover: var(--palette-wine-700);
+  --usly-color-primary-muted: var(--palette-wine-100);
+  --usly-color-on-primary: #faf8f6;
+
+  --usly-color-accent: var(--palette-bronze-400);
+  --usly-color-accent-hover: var(--palette-bronze-300);
+  --usly-color-accent-muted: var(--palette-bronze-100);
+  --usly-color-on-accent: var(--palette-stone-900);
+
+  --usly-color-secondary: var(--palette-stone-700);
+  --usly-color-on-secondary: var(--palette-stone-50);
+
+  --usly-color-bg: var(--palette-stone-50);
+  --usly-color-surface: #ffffff;
+  --usly-color-surface-muted: var(--palette-stone-100);
+  --usly-color-surface-elevated: #ffffff;
+
+  --usly-color-border: rgb(26 23 21 / 0.12);
+  --usly-color-border-strong: rgb(26 23 21 / 0.2);
+
+  --usly-color-text: var(--palette-stone-900);
+  --usly-color-text-secondary: var(--palette-stone-700);
+  --usly-color-text-muted: var(--palette-stone-500);
+  --usly-color-text-inverse: var(--palette-stone-50);
+
+  --usly-color-inverse: var(--palette-stone-900);
+  --usly-color-on-inverse: var(--palette-stone-50);
+
+  --usly-color-success: var(--palette-success-500);
+  --usly-color-warning: var(--palette-warning-500);
+  --usly-color-danger: var(--palette-danger-500);
+  --usly-color-info: var(--palette-info-500);
+
+  --usly-color-focus-ring: var(--palette-wine-600);
+  --usly-color-selection: rgb(107 45 60 / 0.18);
+  --usly-color-overlay: rgb(16 14 12 / 0.45);
+
+  --usly-shadow-sm: 0 1px 2px rgb(16 14 12 / 0.05);
+  --usly-shadow-md: 0 4px 16px rgb(16 14 12 / 0.08);
+  --usly-shadow-lg: 0 12px 32px rgb(16 14 12 / 0.1);
 }
+
+/* -------------------------------------------------------------------------- */
+/* 2. Semantic tokens — dark                                                  */
+/* -------------------------------------------------------------------------- */
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --usly-parchment: #12100e;
-  --usly-parchment-deep: #1c1915;
-  --usly-ivory: #1a1714;
-  --usly-ink: #f4ede1;
-  --usly-ink-soft: #e4d8c6;
-  --usly-ink-muted: #b3a494;
-  --usly-gold: #c9a978;
-  --usly-gold-bright: #e0c49a;
-  --usly-burgundy: #8d3a4b;
-  --usly-burgundy-deep: #6e2c3a;
-  --usly-sage: #8b9a90;
-  --usly-line: rgb(244 237 225 / 0.12);
-  --usly-inverse: #070605;
-  --usly-on-inverse: #f4ede1;
-  --usly-on-accent: #fbf7f0;
-  --usly-on-gold: #161210;
-  --usly-glow-gold: rgb(201 169 120 / 0.14);
-  --usly-glow-wine: rgb(141 58 75 / 0.12);
-  --usly-paper-from: rgb(28 25 21 / 0.94);
-  --usly-paper-to: rgb(22 19 16 / 0.96);
-  --usly-paper-border: rgb(224 196 154 / 0.14);
-  --usly-paper-inset: rgb(255 255 255 / 0.04);
-  --usly-paper-shadow: rgb(0 0 0 / 0.35);
-  --usly-selection: rgb(201 169 120 / 0.32);
-  --usly-hairline: rgb(201 169 120 / 0.8);
+
+  --usly-color-primary: var(--palette-wine-400);
+  --usly-color-primary-hover: var(--palette-wine-300);
+  --usly-color-primary-muted: rgb(160 77 97 / 0.22);
+  --usly-color-on-primary: #faf8f6;
+
+  --usly-color-accent: var(--palette-bronze-300);
+  --usly-color-accent-hover: var(--palette-bronze-200);
+  --usly-color-accent-muted: rgb(201 169 120 / 0.16);
+  --usly-color-on-accent: var(--palette-stone-950);
+
+  --usly-color-secondary: var(--palette-stone-300);
+  --usly-color-on-secondary: var(--palette-stone-950);
+
+  --usly-color-bg: var(--palette-stone-950);
+  --usly-color-surface: var(--palette-stone-900);
+  --usly-color-surface-muted: var(--palette-stone-800);
+  --usly-color-surface-elevated: #221f1c;
+
+  --usly-color-border: rgb(247 246 244 / 0.12);
+  --usly-color-border-strong: rgb(247 246 244 / 0.2);
+
+  --usly-color-text: var(--palette-stone-50);
+  --usly-color-text-secondary: var(--palette-stone-200);
+  --usly-color-text-muted: var(--palette-stone-400);
+  --usly-color-text-inverse: var(--palette-stone-950);
+
+  --usly-color-inverse: #070605;
+  --usly-color-on-inverse: var(--palette-stone-50);
+
+  --usly-color-success: var(--palette-success-400);
+  --usly-color-warning: var(--palette-warning-400);
+  --usly-color-danger: var(--palette-danger-400);
+  --usly-color-info: var(--palette-info-400);
+
+  --usly-color-focus-ring: var(--palette-wine-300);
+  --usly-color-selection: rgb(160 77 97 / 0.32);
+  --usly-color-overlay: rgb(0 0 0 / 0.6);
+
+  --usly-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --usly-shadow-md: 0 4px 16px rgb(0 0 0 / 0.4);
+  --usly-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Compat aliases — keep existing Tailwind / utility class names working   */
+/* -------------------------------------------------------------------------- */
+
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --usly-parchment: var(--usly-color-bg);
+  --usly-parchment-deep: var(--usly-color-surface-muted);
+  --usly-ivory: var(--usly-color-surface);
+  --usly-ink: var(--usly-color-text);
+  --usly-ink-soft: var(--usly-color-text-secondary);
+  --usly-ink-muted: var(--usly-color-text-muted);
+  --usly-gold: var(--usly-color-accent);
+  --usly-gold-bright: var(--usly-color-accent-hover);
+  --usly-burgundy: var(--usly-color-primary);
+  --usly-burgundy-deep: var(--usly-color-primary-hover);
+  --usly-sage: var(--usly-color-secondary);
+  --usly-line: var(--usly-color-border);
+  --usly-inverse: var(--usly-color-inverse);
+  --usly-on-inverse: var(--usly-color-on-inverse);
+  --usly-on-accent: var(--usly-color-on-primary);
+  --usly-on-gold: var(--usly-color-on-accent);
+  --usly-selection: var(--usly-color-selection);
+  --usly-hairline: var(--usly-color-accent);
+  --usly-paper-border: var(--usly-color-border);
+  --usly-paper-shadow: transparent;
 }

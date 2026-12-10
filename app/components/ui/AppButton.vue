@@ -1,55 +1,99 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+import { cn, type UiSize } from '~/utils/ui'
+
+const props = withDefaults(defineProps<{
   to?: string
-  type?: 'button' | 'submit'
-  variant?: 'primary' | 'gold' | 'ghost' | 'outline'
+  type?: 'button' | 'submit' | 'reset'
+  /** `gold` kept for marketing accent CTAs (compat). */
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'gold'
+  size?: UiSize
   block?: boolean
   disabled?: boolean
+  loading?: boolean
 }>(), {
   type: 'button',
   variant: 'primary',
+  size: 'md',
   block: false,
   disabled: false,
+  loading: false,
 })
 
 const localePath = useLocalePath()
 
-const classes = {
-  primary:
-    'bg-burgundy text-on-accent hover:bg-burgundy-deep border-burgundy',
-  gold:
-    'bg-gold text-on-gold hover:bg-gold-bright border-gold',
-  ghost:
-    'bg-transparent text-ink hover:bg-parchment-deep/60 border-transparent',
-  outline:
-    'bg-transparent text-ink hover:bg-ivory border-line',
+const isDisabled = computed(() => props.disabled || props.loading)
+
+const variantClass: Record<NonNullable<typeof props.variant>, string> = {
+  primary: 'bg-primary text-on-primary border-primary hover:bg-primary-hover',
+  secondary: 'bg-secondary text-on-secondary border-secondary hover:opacity-90',
+  outline: 'bg-transparent text-foreground border-border hover:bg-surface-muted',
+  ghost: 'bg-transparent text-foreground border-transparent hover:bg-surface-muted',
+  danger: 'bg-danger text-on-primary border-danger hover:opacity-90',
+  gold: 'bg-accent text-on-accent-token border-accent hover:bg-accent-hover',
 }
+
+const sizeClass: Record<UiSize, string> = {
+  sm: 'gap-1.5 px-3 py-1.5 text-body-sm',
+  md: 'gap-2 px-5 py-2.5 text-sm',
+  lg: 'gap-2 px-6 py-3 text-base',
+}
+
+const rootClass = computed(() => cn(
+  'inline-flex items-center justify-center rounded-control border font-medium tracking-wide',
+  'transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
+  'disabled:cursor-not-allowed disabled:opacity-50',
+  variantClass[props.variant],
+  sizeClass[props.size],
+  props.block && 'w-full',
+  props.loading && 'relative',
+))
 
 function localized(to?: string) {
   if (!to || to.startsWith('#') || to.startsWith('http')) {
     return to
   }
-
   return localePath(to)
 }
 </script>
 
 <template>
   <NuxtLink
-    v-if="to"
+    v-if="to && !isDisabled"
     :to="localized(to)"
-    class="inline-flex items-center justify-center rounded-sm border px-5 py-2.5 text-sm tracking-wide transition-colors"
-    :class="[classes[variant], block ? 'w-full' : '']"
+    :class="rootClass"
   >
+    <span v-if="$slots.leading" class="inline-flex shrink-0" aria-hidden="true">
+      <slot name="leading" />
+    </span>
     <slot />
+    <span v-if="$slots.trailing" class="inline-flex shrink-0" aria-hidden="true">
+      <slot name="trailing" />
+    </span>
   </NuxtLink>
+
   <button
     v-else
     :type="type"
-    :disabled="disabled"
-    class="inline-flex items-center justify-center rounded-sm border px-5 py-2.5 text-sm tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-    :class="[classes[variant], block ? 'w-full' : '']"
+    :disabled="isDisabled"
+    :aria-busy="loading || undefined"
+    :class="rootClass"
   >
-    <slot />
+    <UiAppSpinner
+      v-if="loading"
+      class="absolute"
+      :size="size === 'lg' ? 'md' : 'sm'"
+    />
+    <span
+      class="inline-flex items-center justify-center gap-[inherit]"
+      :class="loading ? 'invisible' : undefined"
+    >
+      <span v-if="$slots.leading" class="inline-flex shrink-0" aria-hidden="true">
+        <slot name="leading" />
+      </span>
+      <slot />
+      <span v-if="$slots.trailing" class="inline-flex shrink-0" aria-hidden="true">
+        <slot name="trailing" />
+      </span>
+    </span>
   </button>
 </template>

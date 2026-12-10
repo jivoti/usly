@@ -55,35 +55,46 @@ async function onSubmit() {
     </p>
 
     <form class="mt-8 space-y-4" @submit.prevent="onSubmit">
-      <UiAppField :label="t('panel.title')">
-        <input
-          v-model="title"
-          required
-          minlength="2"
-          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm text-ink outline-none focus:border-gold"
-        >
+      <UiAppField :label="t('panel.title')" required>
+        <template #default="{ id, describedBy, required }">
+          <UiAppInput
+            :id="id"
+            v-model="title"
+            :required="required"
+            :described-by="describedBy"
+            minlength="2"
+          />
+        </template>
       </UiAppField>
-      <UiAppField :label="t('panel.eventType')">
-        <select
-          v-model="typeId"
-          required
-          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm text-ink outline-none focus:border-gold"
-        >
-          <option v-for="item in types" :key="item.id" :value="item.id">
-            {{ catalog.eventType(item.slug, item.name) }}
-          </option>
-        </select>
+      <UiAppField :label="t('panel.eventType')" required>
+        <template #default="{ id, describedBy, required }">
+          <UiAppSelect
+            :id="id"
+            v-model="typeId"
+            :required="required"
+            :described-by="describedBy"
+          >
+            <option v-for="item in types" :key="item.id" :value="item.id">
+              {{ catalog.eventType(item.slug, item.name) }}
+            </option>
+          </UiAppSelect>
+        </template>
       </UiAppField>
       <UiAppField :label="t('panel.dateOptional')">
-        <input
-          v-model="scheduledAt"
-          type="datetime-local"
-          class="w-full rounded-sm border border-line bg-ivory px-3 py-2.5 text-sm text-ink outline-none focus:border-gold"
-        >
+        <template #default="{ id, describedBy }">
+          <UiAppInput
+            :id="id"
+            v-model="scheduledAt"
+            type="datetime-local"
+            :described-by="describedBy"
+          />
+        </template>
       </UiAppField>
-      <p v-if="errorMessage" class="text-sm text-burgundy">{{ errorMessage }}</p>
+      <UiAppAlert v-if="errorMessage" tone="danger" role="alert">
+        {{ errorMessage }}
+      </UiAppAlert>
       <div class="flex gap-3">
-        <UiAppButton type="submit" :disabled="pending">
+        <UiAppButton type="submit" :loading="pending">
           {{ pending ? t('panel.createPending') : t('panel.createSubmit') }}
         </UiAppButton>
         <UiAppButton to="/panel/events" variant="ghost">{{ t('panel.cancel') }}</UiAppButton>

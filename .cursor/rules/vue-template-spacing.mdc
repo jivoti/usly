@@ -1,0 +1,54 @@
+---
+description: Vue/HTML template sibling blocks must be separated by one blank line
+globs: "**/*.{vue,html}"
+alwaysApply: true
+---
+
+# Vue template spacing
+
+Under any parent in `<template>` (or HTML), **sibling blocks** must be separated by **exactly one blank line** (`\n\n` between elements).
+
+## Rule
+
+- One empty line between adjacent top-level children of the same parent.
+- Applies to elements, components, and meaningful template blocks (`v-if` / `v-else` groups, slots).
+- Do not collapse siblings onto touching lines.
+- Do not insert double blank lines (keep a single spacer).
+
+## Examples
+
+```vue
+<!-- ❌ BAD — no blank line between siblings -->
+<div>
+  <UiAppField :label="label">
+    <UiAppInput v-model="email" />
+  </UiAppField>
+  <UiAppButton type="submit">Save</UiAppButton>
+</div>
+
+<!-- ✅ GOOD — one blank line between siblings -->
+<div>
+  <UiAppField :label="label">
+    <UiAppInput v-model="email" />
+  </UiAppField>
+
+  <UiAppButton type="submit">Save</UiAppButton>
+</div>
+```
+
+```vue
+<!-- ✅ GOOD — nested children also spaced -->
+<section>
+  <header>
+    <h1>{{ title }}</h1>
+
+    <p>{{ subtitle }}</p>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+</section>
+```
+
+When editing existing Vue files, normalize spacing to match this rule for any block you touch.

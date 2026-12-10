@@ -1,0 +1,39 @@
+---
+description: Usly default engineering standards — TypeScript, architecture, design system, maintainable enterprise code
+alwaysApply: true
+---
+
+# Usly core engineering (always on)
+
+Apply these defaults on every prompt for this repo, on any machine.
+
+## Language and quality
+
+- Prefer **TypeScript** for app, server, shared, and scripts. Avoid `any`; type props, APIs, and domain models.
+- Follow **clean code**: small functions, clear names, single responsibility, no dead code, no speculative abstractions.
+- Prefer **maintainable** solutions over clever one-offs. Optimize for the next developer and for enterprise growth.
+- Use established **design patterns** where they fit (composition, repository/application layers under `server/features`, explicit domain errors). Do not invent patterns for hypothetical futures.
+
+## Architecture
+
+- Respect existing layers: `app/` UI, `server/api` as HTTP adapters, `server/features/*/application` use-cases, `server/features/*/infrastructure` persistence, `server/core` domain errors, `shared/` contracts.
+- Keep UI components free of business/billing logic; put rules in application/domain layers.
+- Extend existing modules instead of parallel duplicate systems.
+
+## Design system
+
+- Tokens in `app/assets/css/tokens.css` are the source of truth (Warm Stone + Wine; bronze accent).
+- Build UI with `app/components/ui/*` and semantic token utilities. Do not hardcode palette hex in components.
+- Preserve RTL/LTR and light/dark behavior.
+
+## Process
+
+- After each product phase, update `docs/IMPLEMENTATION.md` (prompt summary, response, features with why / benefits / billing potential).
+- Prefer small, focused changes that do not break existing pages.
+
+## Anti-patterns
+
+- Copy-paste styling that bypasses tokens or UI primitives
+- God components / god services
+- Silent catch blocks, untyped API payloads, magic strings for domain states
+- Temporary hacks left without a clear follow-up
