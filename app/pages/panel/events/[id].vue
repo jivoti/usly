@@ -26,8 +26,15 @@ const dateLabel = computed(() => {
     return ''
   }
 
-  return formatEventDate(event.value.scheduledAt, locale.value, event.value.timezone)
+  const start = formatEventDate(event.value.scheduledAt, locale.value, event.value.timezone)
     ?? t('panel.eventsList.noDate')
+
+  if (!event.value.endsAt) {
+    return start
+  }
+
+  const end = formatEventDate(event.value.endsAt, locale.value, event.value.timezone)
+  return end ? `${start} – ${end}` : start
 })
 
 provide('hostEvent', event)

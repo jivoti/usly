@@ -376,6 +376,92 @@ Executed against `http://localhost:4827` with Cursor browser automation + CDP.
 
 ---
 
+## Phase 4 — Event creation & editing
+
+### User prompt (summary)
+
+Single-page Event create/edit (no wizard); reuse Phase 3 IA; typed validation; ownership checks; date required + optional times/location; do not publish invitations on create; edit via Event Settings; no Phase 5; no commits; no destructive DB ops.
+
+### Audit notes
+
+- Schema already had `title`, `typeId`, `description`, `scheduledAt`, `timezone`, `venueName`, `venueAddress`, `settings` jsonb, `status` draft/published/archived.
+- Event types are catalog rows (not PG enums). Existing catalog expanded with `anniversary`, `graduation`, `corporate`, `other`; `aghd` labeled Engagement in EN.
+- Create API previously accepted optional datetime only; invitations were inserted as **`active`** (lifecycle bug vs product intent).
+- Event Settings was a Coming Soon shell.
+
+### Product / UX decisions
+
+- **One page**, three sections: Basic · Date & time · Location.
+- Shared `PanelEventForm` for create + edit (Settings entry).
+- Date required; start/end times optional; end requires start and must be ≥ start.
+- End time stored in `events.settings.endsAt` (ISO) + `hasStartTime` flag — **no schema migration**.
+- Wall clock interpreted in Asia/Tehran (`+03:30`).
+- New events stay `status: draft`; new invitations created as **`draft`** (not published).
+- Editing event fields never mutates invitation rows/status.
+
+### Supported fields
+
+| Field | Required | Storage |
+| --- | --- | --- |
+| Name | yes | `events.title` |
+| Type | yes | `events.type_id` |
+| Description | no | `events.description` |
+| Date | yes | part of `events.scheduled_at` |
+| Start time | no | part of `scheduled_at` + `settings.hasStartTime` |
+| End time | no | `settings.endsAt` |
+| Venue / address | no | `venue_name` / `venue_address` |
+
+### APIs
+
+- `POST /api/v1/events` — zod `eventWriteSchema`; returns `{ id, title, status }`.
+- `PATCH /api/v1/events/:id` — same schema; ownership-scoped update.
+- `GET /api/v1/events/:id` — now includes `endsAt`, `hasStartTime`.
+
+### Database changes
+
+- **No** table/column migrations; **no** `push --force` in this phase.
+- Catalog seed upsert adds new event type slugs (run `npm run db:seed`).
+
+### Localization
+
+- `panel.eventForm.*` FA/EN; catalog labels for new types; Engagement label for `aghd`.
+
+### Browser / API QA
+
+| Check | Result |
+| --- | --- |
+| Empty form client validation | **Passed** |
+| Create min + full via API | **Passed** |
+| Invitation stays `draft` on create | **Passed** |
+| Edit via PATCH; invitation unchanged | **Passed** |
+| Cross-tenant PATCH → 404 | **Passed** |
+| Unauth create → 401 | **Passed** |
+| End-before-start → 422 | **Passed** |
+| Browser create → Event Overview | **Passed** |
+| Browser Settings UI edit (prefill → change all fields → Save → Overview → re-login verify) | **Passed** |
+| Settings validation (empty name + end before start) | **Passed** |
+| Invitation status unchanged after UI edit | **Passed** (`draft`) |
+| Create/Edit FA RTL + EN LTR × Light/Dark | **Passed** (screenshots in `docs/qa/phase4-final/`) |
+| Responsive Create+Edit @ 320/375/390/430/768/1024/1440 | **Passed** (no overflow / clipped inputs) |
+| Date-only / start-only / start+end / end-without-start | **Passed** (form + persistence); Overview still shows `00:00` when `hasStartTime=false` — known display limitation |
+| Hard reload in automation browser | **Blocked** (session cookie drops); persistence verified after re-login + Settings prefill |
+| Plan limit surface when at max events | **Passed** (observed; free max_events) |
+| `npm run build` | **Passed** |
+| Typecheck | **Failed (pre-existing)** TS7 / vue-tsc |
+
+Screenshots: `docs/qa/phase4-final/` (`edit|create`-`en|fa`-`light|dark.png`, `create-320.png`, `edit-320.png`).
+
+### Known limitations / deferred
+
+- Invitation Builder / publish flow (Phase 5).
+- Native localized date picker beyond `input type=date|time`.
+- Timezone picker UI (defaults Asia/Tehran).
+- Overview/list date formatting shows `00:00` for date-only events (`hasStartTime=false`); Settings form correctly leaves start time empty.
+- Free-plan event quota UX messaging could be richer.
+- Automation hard-reload drops the session cookie in the Cursor browser; SPA navigation keeps the session.
+
+---
+
 ## Engineering defaults (Cursor rules)
 
 ### User prompt (summary)
@@ -410,3 +496,5 @@ These ship with the repo, so other machines cloning Usly inherit them automatica
 | 2026-12-10 | Phase 2 expanded: playground `/_dev/ui`, prod exclusion, validation results |
 | 2026-12-10 | Phase 2 browser QA: switch hit target, LTR digits, playground coverage |
 | 2026-12-10 | Phase 3: Host IA, event shells, Templates Coming Soon, DB :5433, seeds, browser QA |
+| 2026-12-11 | Phase 4: single-page Event create/edit, draft invitations, PATCH API, QA |
+| 2026-12-11 | Phase 4 final browser QA: Settings UI edit, locale/theme, responsive, date/time |

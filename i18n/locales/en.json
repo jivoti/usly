@@ -142,7 +142,7 @@
     "createBody": "The event type sets default modules. Occasion-specific details will sit on this same event later.",
     "title": "Title",
     "eventType": "Event type",
-    "dateOptional": "Date (optional)",
+    "dateOptional": "Date",
     "createSubmit": "Create",
     "createPending": "Saving...",
     "createFailed": "Could not create the event.",
@@ -248,6 +248,50 @@
       "lead": "Account basics for your host workspace. Profile editing and billing arrive later.",
       "accountTitle": "Account",
       "comingNote": "Password change, notifications, and billing settings are deferred to a later phase."
+    },
+    "eventForm": {
+      "createLead": "Enter the essentials on one page. You can refine the invitation later without changing this event’s draft state.",
+      "editTitle": "Edit event details",
+      "editLead": "Update the information guests and invitations will reference. Saving here does not publish or change invitation status.",
+      "sections": {
+        "basic": "Basic information",
+        "basicHint": "Name and occasion for this event.",
+        "datetime": "Date & time",
+        "datetimeHint": "Date is required. Start and end times are optional.",
+        "location": "Location",
+        "locationHint": "Optional. You can add venue details later."
+      },
+      "name": "Event name",
+      "namePlaceholder": "e.g. Sara & Amir wedding",
+      "type": "Event type",
+      "typeHint": "Sets sensible defaults for modules later.",
+      "typePlaceholder": "Select an occasion",
+      "description": "Description",
+      "descriptionHint": "Optional notes for you and your invitation.",
+      "descriptionPlaceholder": "A short note about the celebration…",
+      "date": "Event date",
+      "startTime": "Start time",
+      "startTimeHint": "Optional",
+      "endTime": "End time",
+      "endTimeHint": "Optional — must be after start time",
+      "venueName": "Venue name",
+      "venueNamePlaceholder": "Garden, hall, or home",
+      "venueAddress": "Address",
+      "venueAddressPlaceholder": "Street, city…",
+      "createSubmit": "Create event",
+      "updateSubmit": "Save changes",
+      "saving": "Saving…",
+      "createSuccess": "Event created.",
+      "updateSuccess": "Changes saved.",
+      "updateFailed": "Could not save changes.",
+      "errors": {
+        "titleRequired": "Enter an event name (at least 2 characters).",
+        "typeRequired": "Choose an event type.",
+        "dateRequired": "Choose an event date.",
+        "endRequiresStart": "Add a start time before setting an end time.",
+        "endBeforeStart": "End time must not be earlier than start time."
+      },
+      "formInvalid": "Please fix the highlighted fields."
     }
   },
   "admin": {
@@ -285,13 +329,17 @@
     "eventTypes": {
       "birthday": "Birthday",
       "wedding": "Wedding",
-      "aghd": "Nikah",
+      "aghd": "Engagement",
       "gathering": "Gathering",
       "gender-reveal": "Gender reveal",
       "baby-shower": "Baby shower",
       "iftar": "Iftar",
       "conference": "Conference",
-      "seminar": "Seminar"
+      "seminar": "Seminar",
+      "anniversary": "Anniversary",
+      "graduation": "Graduation",
+      "corporate": "Corporate",
+      "other": "Other"
     },
     "plans": {
       "free": "Free",

@@ -50,7 +50,15 @@ export interface EventDetail extends EventSummary {
   description: string | null
   venueName: string | null
   venueAddress: string | null
+  endsAt: string | null
+  hasStartTime: boolean
   updatedAt: string
+}
+
+export interface EventWriteResult {
+  id: string
+  title: string
+  status: string
 }
 
 export interface PublicInvitation {

@@ -11,6 +11,7 @@ import {
 } from '../../../infrastructure/database/schema'
 import type { EventDetail, EventSummary, RsvpSummary } from '#shared/types/api'
 import { NotFoundError } from '../../../core/errors'
+import { readEventSettings } from '#shared/utils/event-datetime'
 
 const emptyRsvp = (): RsvpSummary => ({
   total: 0,
@@ -157,6 +158,7 @@ export async function getOwnedEventDetail(eventId: string, ownerId: string): Pro
       timezone: events.timezone,
       venueName: events.venueName,
       venueAddress: events.venueAddress,
+      settings: events.settings,
       createdAt: events.createdAt,
       updatedAt: events.updatedAt,
       typeSlug: eventTypes.slug,
@@ -176,6 +178,8 @@ export async function getOwnedEventDetail(eventId: string, ownerId: string): Pro
     invitationStatusByEventIds([row.id]),
   ])
 
+  const settings = readEventSettings(row.settings)
+
   return {
     id: row.id,
     title: row.title,
@@ -185,6 +189,8 @@ export async function getOwnedEventDetail(eventId: string, ownerId: string): Pro
     timezone: row.timezone,
     venueName: row.venueName,
     venueAddress: row.venueAddress,
+    endsAt: settings.endsAt ?? null,
+    hasStartTime: settings.hasStartTime === true,
     type: {
       slug: row.typeSlug,
       name: row.typeName,
@@ -200,7 +206,12 @@ export async function createEventRecord(input: {
   ownerId: string
   typeId: string
   title: string
-  scheduledAt: Date | null
+  description: string | null
+  scheduledAt: Date
+  timezone: string
+  venueName: string | null
+  venueAddress: string | null
+  settings: Record<string, unknown>
   defaultModules: string[]
   canUsePremium: boolean
 }) {
@@ -213,7 +224,13 @@ export async function createEventRecord(input: {
         ownerId: input.ownerId,
         typeId: input.typeId,
         title: input.title,
+        description: input.description,
         scheduledAt: input.scheduledAt,
+        timezone: input.timezone,
+        venueName: input.venueName,
+        venueAddress: input.venueAddress,
+        settings: input.settings,
+        status: 'draft',
       })
       .returning()
 
@@ -241,14 +258,52 @@ export async function createEventRecord(input: {
       )
     }
 
+    // Draft invitation shell — not published / not publicly active.
     await tx.insert(invitations).values({
       eventId: event.id,
       publicToken: nanoid(12),
-      status: 'active',
+      status: 'draft',
     })
 
     return event
   })
+}
+
+export async function updateOwnedEventRecord(input: {
+  eventId: string
+  ownerId: string
+  typeId: string
+  title: string
+  description: string | null
+  scheduledAt: Date
+  timezone: string
+  venueName: string | null
+  venueAddress: string | null
+  settings: Record<string, unknown>
+}) {
+  const db = getDb()
+
+  const [updated] = await db
+    .update(events)
+    .set({
+      typeId: input.typeId,
+      title: input.title,
+      description: input.description,
+      scheduledAt: input.scheduledAt,
+      timezone: input.timezone,
+      venueName: input.venueName,
+      venueAddress: input.venueAddress,
+      settings: input.settings,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(events.id, input.eventId), eq(events.ownerId, input.ownerId)))
+    .returning()
+
+  if (!updated) {
+    throw new NotFoundError('رویداد پیدا نشد.')
+  }
+
+  return updated
 }
 
 export async function findOwnedEvent(eventId: string, ownerId: string) {

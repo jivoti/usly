@@ -142,7 +142,7 @@ async function seed() {
     .onConflictDoNothing()
 
   const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? 'admin@usly.local').toLowerCase()
-w  const adminPassword = process.env.SEED_ADMIN_PASSWORD
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD
   const [existingAdmin] = await db
     .select({ id: users.id })
     .from(users)

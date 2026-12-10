@@ -1,21 +1,39 @@
 export const EVENT_TYPE_CATALOG = [
   {
-    slug: 'birthday',
-    name: 'جشن تولد',
-    description: 'جشن تولد، با دعوت گرم و تأیید حضور.',
-    defaultModules: ['countdown', 'rsvp', 'gallery', 'guestbook'],
-  },
-  {
     slug: 'wedding',
     name: 'عروسی',
     description: 'روایت دو نفر، با دعوت‌نامه‌ای آرام و رسمی.',
     defaultModules: ['countdown', 'rsvp', 'story', 'map', 'guestbook'],
   },
   {
+    slug: 'birthday',
+    name: 'جشن تولد',
+    description: 'جشن تولد، با دعوت گرم و تأیید حضور.',
+    defaultModules: ['countdown', 'rsvp', 'gallery', 'guestbook'],
+  },
+  {
     slug: 'aghd',
     name: 'عقد',
-    description: 'مراسم عقد، محرمانه و شکیل.',
+    description: 'مراسم عقد یا نامزدی، محرمانه و شکیل.',
     defaultModules: ['countdown', 'rsvp', 'story', 'map'],
+  },
+  {
+    slug: 'anniversary',
+    name: 'سالگرد',
+    description: 'سالگرد ازدواج یا مناسبت یادبود.',
+    defaultModules: ['countdown', 'rsvp', 'guestbook'],
+  },
+  {
+    slug: 'graduation',
+    name: 'فارغ‌التحصیلی',
+    description: 'جشن فارغ‌التحصیلی با دعوت دوستان و خانواده.',
+    defaultModules: ['countdown', 'rsvp', 'gallery'],
+  },
+  {
+    slug: 'corporate',
+    name: 'سازمانی',
+    description: 'رویداد شرکتی یا سازمانی با دعوت رسمی.',
+    defaultModules: ['countdown', 'rsvp', 'map'],
   },
   {
     slug: 'gathering',
@@ -52,6 +70,12 @@ export const EVENT_TYPE_CATALOG = [
     name: 'سمینار',
     description: 'سمینار آموزشی یا تخصصی، با دعوت مخاطبان.',
     defaultModules: ['countdown', 'rsvp', 'map'],
+  },
+  {
+    slug: 'other',
+    name: 'سایر',
+    description: 'سایر مناسبت‌ها که در فهرست بالا نیستند.',
+    defaultModules: ['countdown', 'rsvp'],
   },
 ] as const
 
