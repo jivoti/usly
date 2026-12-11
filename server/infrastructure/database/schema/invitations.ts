@@ -7,7 +7,8 @@ import { DEFAULT_INVITATION_TEMPLATE_SLUG } from '#shared/utils/invitation-templ
 
 export const invitations = pgTable('invitations', {
   id: uuid('id').primaryKey().defaultRandom(),
-  eventId: uuid('event_id').notNull().references(() => events.id, { onDelete: 'cascade' }),
+  /** One Invitation per Event — enforced in DB (`invitations_event_id_unique`). */
+  eventId: uuid('event_id').notNull().references(() => events.id, { onDelete: 'cascade' }).unique(),
   publicToken: varchar('public_token', { length: 32 }).notNull().unique(),
   /** Draft by default — publication remains an independent later workflow. */
   status: invitationStatusEnum('status').notNull().default('draft'),

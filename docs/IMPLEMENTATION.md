@@ -477,6 +477,7 @@ Host-side Invitation Builder: template selection, invitation-specific content, r
 | Event facts live on `events`; invitation presentation on `invitations` | Do not duplicate Event facts into templates |
 | Status enum: `draft` / `active` / `closed` | PATCH content **never** changes status — stays Draft |
 | Additive columns `template_slug` + `config` jsonb | Migration `0001_invitation_builder.sql` (IF NOT EXISTS); no `push --force` |
+| One Invitation per Event | Migration `0002_invitation_event_id_unique.sql` adds `UNIQUE(event_id)` after duplicate check; Drizzle `.unique()` on `eventId` |
 
 ### Domain model
 
@@ -533,7 +534,7 @@ Public Invitation publishing, public URL distribution, Guest management, RSVP wo
 
 ### Known limitations
 
-- No unique DB constraint on `invitations.event_id` yet.
+- ~~No unique DB constraint on `invitations.event_id`~~ **Fixed:** `invitations_event_id_unique` (`0002_invitation_event_id_unique.sql`).
 - Publish / close / share link deferred to a later phase.
 - `expires_at` unused.
 - `/panel/templates` still Coming Soon (separate from per-event builder templates).
@@ -578,3 +579,4 @@ These ship with the repo, so other machines cloning Usly inherit them automatica
 | 2026-12-11 | Phase 4 final browser QA: Settings UI edit, locale/theme, responsive, date/time |
 | 2026-12-11 | Phase 4: date-only display fix (`hasStartTime` + `formatEventSchedule`) |
 | 2026-12-11 | Phase 5: Host Invitation Builder (draft), templates, preview, QA |
+| 2026-12-11 | Phase 5: UNIQUE(event_id) on invitations (`0002_invitation_event_id_unique.sql`) |
