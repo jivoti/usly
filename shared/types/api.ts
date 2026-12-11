@@ -107,6 +107,13 @@ export interface InvitationWriteResult {
   updatedAt: string
 }
 
+export interface InvitationLifecycleResult {
+  id: string
+  status: string
+  publicToken: string
+  updatedAt: string
+}
+
 export interface PublicInvitation {
   token: string
   title: string
@@ -119,6 +126,8 @@ export interface PublicInvitation {
     typeName: string
     scheduledAt: string | null
     hasStartTime: boolean
+    endsAt: string | null
+    timezone: string
     venueName: string | null
     venueAddress: string | null
   }

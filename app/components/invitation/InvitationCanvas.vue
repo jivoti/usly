@@ -167,12 +167,27 @@ const layoutClass = computed(() => `invite-layout-${template.value.layout}`)
 
 .invite-layout-classic {
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--usly-color-surface) 92%, var(--invite-accent)) 0%, var(--usly-color-surface) 42%);
+    linear-gradient(180deg, color-mix(in srgb, var(--usly-color-surface) 88%, var(--invite-accent)) 0%, var(--usly-color-surface) 48%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--invite-accent) 12%, transparent);
 }
 
 .invite-layout-garden {
   border-style: dashed;
-  border-color: color-mix(in srgb, var(--invite-accent) 35%, var(--usly-color-border));
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--invite-accent) 40%, var(--usly-color-border));
+  background:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--invite-accent) 10%, transparent), transparent 42%),
+    radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--invite-accent) 8%, transparent), transparent 40%),
+    var(--usly-color-surface);
+}
+
+.invite-layout-modern {
+  border-radius: 0.35rem;
+  text-align: start;
+  border-color: color-mix(in srgb, var(--invite-accent) 55%, var(--usly-color-border));
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--invite-accent);
+  background: var(--usly-color-surface);
 }
 
 .invite-layout-modern .invite-headline {
@@ -180,9 +195,14 @@ const layoutClass = computed(() => `invite-layout-${template.value.layout}`)
 }
 
 .invite-layout-modern .invite-rule {
+  margin-inline: 0;
   max-width: 6rem;
   height: 2px;
   opacity: 0.9;
+}
+
+.invite-layout-modern .invite-kicker {
+  letter-spacing: 0.22em;
 }
 
 @media (prefers-reduced-motion: reduce) {

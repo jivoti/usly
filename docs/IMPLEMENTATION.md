@@ -535,9 +535,128 @@ Public Invitation publishing, public URL distribution, Guest management, RSVP wo
 ### Known limitations
 
 - ~~No unique DB constraint on `invitations.event_id`~~ **Fixed:** `invitations_event_id_unique` (`0002_invitation_event_id_unique.sql`).
-- Publish / close / share link deferred to a later phase.
+- ~~Publish / close / share link deferred~~ → **Phase 6**
 - `expires_at` unused.
 - `/panel/templates` still Coming Soon (separate from per-event builder templates).
+
+---
+
+## Phase 6 — Public Invitation & Publishing
+
+### Status
+
+**Complete for product review** (not self-approved). RSVP remains Phase 7.
+
+### User prompt (summary)
+
+Full Phase 6: architecture audit, public unlisted invitation via token, Host publish/close/reopen, public renderer reusing Phase 5 templates, security/caching/noindex, FA/EN + responsive browser QA, screenshots, IMPLEMENTATION.md update; no commit; no Phase 7.
+
+### Architecture audit (source of truth)
+
+| Finding | Decision |
+| --- | --- |
+| `invitations.public_token` UNIQUE + cryptographically generated | Reuse; new Events use `nanoid(21)`; reopen never rotates token |
+| `UNIQUE(event_id)` already enforced (`0002`) | No schema change required for Phase 6 |
+| Status enum `draft` / `active` / `closed` | Lifecycle via dedicated POSTs; content PATCH stays content-only |
+| Public GET already Active-only | Harden Cache-Control + noindex; remove `/i/**` SWR |
+| `InvitationCanvas` + code templates | Shared renderer; host preview vs public access boundaries |
+| Event facts on `events` | Public DTO joins Event live — no duplicated facts |
+
+### Public URL and access model
+
+- Route: `/i/{publicToken}` (FA default) and `/en/i/{publicToken}` (EN). Locale follows URL prefix; switching locale does not mutate invitation config.
+- Access: **unlisted link** — anyone with the token can view an **Active** invitation. Not searchable; no public directory.
+- Draft / Closed / unknown token → not-found style unavailable page + API **404**. Same response shape to avoid leaking ownership.
+- `robots`: `noindex, nofollow` (page meta + `X-Robots-Tag` route headers).
+- Caching: route rules `Cache-Control: private, no-store`; public API `private, no-store, max-age=0, must-revalidate`. Previous `swr: 60` on `/i/**` removed so Close cannot leave stale public HTML.
+
+### Token lifecycle
+
+1. Generated once when the Event (and its draft Invitation) is created.
+2. Publish / Close / Reopen **preserve** `public_token`.
+3. Closing does not mint a new token; Reopen restores the same URL.
+
+### APIs
+
+| Method | Path | Auth | Behavior |
+| --- | --- | --- | --- |
+| GET | `/api/v1/invitations/public/:token` | Public | Active only; public DTO fields only |
+| POST | `/api/v1/events/:id/invitation/publish` | Host + ownership | `draft` → `active` (idempotent if already active); Closed must use Reopen |
+| POST | `/api/v1/events/:id/invitation/close` | Host + ownership | `active` → `closed` (reject Draft) |
+| POST | `/api/v1/events/:id/invitation/reopen` | Host + ownership | `closed` → `active` (preserve token) |
+| GET/PATCH | `/api/v1/events/:id/invitation` | Host + ownership | Unchanged content APIs |
+
+Publishing is never available on a public endpoint. Event status is **not** changed by invitation lifecycle.
+
+### Host publishing UX
+
+- Integrated into Event → Invitation overview (`invitation.vue`).
+- Status badge + notes for Draft / Active / Closed.
+- In-page confirm panel for Publish / Close / Reopen (not silent).
+- After Active (and Closed): show public URL, Copy link, Open public page (Active only).
+- Builder remains “Save draft”; Publish is a separate action and does not auto-save unsaved builder edits.
+
+### Public renderer
+
+- Layout `invitation` is a neutral shell (locale switch; no host paper chrome / theme switch).
+- `InvitationCanvas` renders template layouts: classic / garden / modern with Phase 5 config + live Event facts.
+- Host preview can show Draft; public route never can.
+
+### Locale strategy
+
+- Public language = i18n route locale (`/` FA RTL, `/en` EN LTR).
+- Host dashboard theme does not redefine Template identity on the public page.
+
+### Security QA (executed)
+
+| Check | Result |
+| --- | --- |
+| Draft public URL unavailable | **Passed** |
+| Publish → public 200; Close → public 404; Reopen → same token 200 | **Passed** |
+| Token stable across lifecycle | **Passed** |
+| Unauthenticated publish | **Passed** (401) |
+| Host B lifecycle on Host A event | **Passed** (404) |
+| Public payload keys only (`token`, `title`, `message`, `templateSlug`, `config`, `event` facts) — no host email/ids/guests | **Passed** |
+| Event status unchanged after publish | **Passed** (`draft` stayed `draft`) |
+| Event venue change reflected on public page; invitation message unchanged | **Passed** |
+
+### Browser / responsive / locale QA
+
+| Scenario | Result |
+| --- | --- |
+| Host Draft / Active / confirm / Dark + Light publish controls | **Passed** |
+| Public FA RTL, EN LTR, mobile 320/375, tablet 768 | **Passed** (no horizontal overflow in captured viewports) |
+| Templates classic-warm, garden-soft, modern-ink public render | **Passed** |
+| Regression: panel overview, events, settings, invitation builder | **Passed** |
+| `npm run build` | **Passed** |
+| Typecheck (`nuxi typecheck`) | **Failed (pre-existing)** TypeScript 7 / `vue-tsc` `./lib/tsc` export — not Phase 6 app diagnostics |
+| Automated unit `npm test` / lint scripts | **Not present** in package.json |
+
+Screenshots: `docs/qa/phase6-final/` (see `qa-report.json`).
+
+QA runners (clean env): `scripts/phase6-api-test.py`, `scripts/phase6-browser-qa.mjs`, `scripts/phase6-followup-qa.mjs`.
+
+### Features delivered
+
+| Feature | Why | Benefits | Money / billing potential |
+| --- | --- | --- | --- |
+| Publish / Close / Reopen | Controlled go-live without Event status coupling | Hosts can share, pause, resume safely | Gate paid “live invite” / capacity later |
+| Unlisted public token URL | Shareable guest page without a directory | Privacy-friendly default for private events | Upsell custom domains / branded links later |
+| Template-driven public renderer | Differentiated invites from one codebase | Premium feel per occasion | Template packs as plan add-ons |
+| no-store + noindex | Unlisted ≠ indexed; Close must stick | Trust + compliance for private events | Enterprise/privacy positioning |
+
+### Out of scope / Phase 7 boundary
+
+**RSVP is deferred to Phase 7.** Not implemented: RSVP forms, guest responses, guest management, guest-specific links, RSVP questions, guest auth.
+
+Also deferred: invitation marketplace, drag-and-drop builder, public search/directory, rotating tokens on reopen, `expires_at` enforcement.
+
+### Known limitations
+
+- Native browser dialogs remain only for unsaved-builder leave confirm; lifecycle uses in-page confirm.
+- Playwright is not a package.json dependency; QA scripts expect a local Playwright/Chrome install.
+- Free plan `max_events=5` can block creating new events during QA.
+- Full matrix of every viewport × every template × every theme was sampled via automation + screenshots; not every combinatorial cell has a dedicated PNG.
 
 ---
 
@@ -580,3 +699,4 @@ These ship with the repo, so other machines cloning Usly inherit them automatica
 | 2026-12-11 | Phase 4: date-only display fix (`hasStartTime` + `formatEventSchedule`) |
 | 2026-12-11 | Phase 5: Host Invitation Builder (draft), templates, preview, QA |
 | 2026-12-11 | Phase 5: UNIQUE(event_id) on invitations (`0002_invitation_event_id_unique.sql`) |
+| 2026-12-11 | Phase 6: Public Invitation & Publishing (lifecycle APIs, public renderer, QA) |

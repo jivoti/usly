@@ -267,7 +267,7 @@ export async function createEventRecord(input: {
     // Draft invitation shell — not published / not publicly active.
     await tx.insert(invitations).values({
       eventId: event.id,
-      publicToken: nanoid(12),
+      publicToken: nanoid(21),
       status: 'draft',
       templateSlug: 'classic-warm',
       config: {},

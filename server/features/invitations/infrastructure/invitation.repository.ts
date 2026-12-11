@@ -2,7 +2,11 @@ import { and, desc, eq } from 'drizzle-orm'
 import { getDb } from '../../../infrastructure/database/client'
 import { eventTypes, events, invitations } from '../../../infrastructure/database/schema'
 import { NotFoundError } from '../../../core/errors'
-import type { InvitationDetail, InvitationWriteResult } from '#shared/types/api'
+import type {
+  InvitationDetail,
+  InvitationLifecycleResult,
+  InvitationWriteResult,
+} from '#shared/types/api'
 import type { InvitationConfig } from '#shared/types/invitation-config'
 import { normalizeInvitationConfig } from '#shared/utils/invitation-config'
 import { DEFAULT_INVITATION_TEMPLATE_SLUG } from '#shared/utils/invitation-templates'
@@ -133,6 +137,70 @@ export async function updateOwnedInvitationDraft(input: {
     id: updated.id,
     status: updated.status,
     templateSlug: updated.templateSlug,
+    updatedAt: updated.updatedAt.toISOString(),
+  }
+}
+
+export type InvitationStatus = 'draft' | 'active' | 'closed'
+
+export async function findOwnedInvitationLifecycle(
+  eventId: string,
+  ownerId: string,
+): Promise<{ id: string; status: InvitationStatus; publicToken: string; updatedAt: Date } | null> {
+  const db = getDb()
+
+  const [owned] = await db
+    .select({
+      id: invitations.id,
+      status: invitations.status,
+      publicToken: invitations.publicToken,
+      updatedAt: invitations.updatedAt,
+    })
+    .from(invitations)
+    .innerJoin(events, eq(invitations.eventId, events.id))
+    .where(and(eq(invitations.eventId, eventId), eq(events.ownerId, ownerId)))
+    .limit(1)
+
+  if (!owned) {
+    return null
+  }
+
+  return {
+    id: owned.id,
+    status: owned.status as InvitationStatus,
+    publicToken: owned.publicToken,
+    updatedAt: owned.updatedAt,
+  }
+}
+
+export async function updateOwnedInvitationStatus(input: {
+  invitationId: string
+  nextStatus: InvitationStatus
+}): Promise<InvitationLifecycleResult> {
+  const db = getDb()
+
+  const [updated] = await db
+    .update(invitations)
+    .set({
+      status: input.nextStatus,
+      updatedAt: new Date(),
+    })
+    .where(eq(invitations.id, input.invitationId))
+    .returning({
+      id: invitations.id,
+      status: invitations.status,
+      publicToken: invitations.publicToken,
+      updatedAt: invitations.updatedAt,
+    })
+
+  if (!updated) {
+    throw new NotFoundError('دعوت‌نامه پیدا نشد.')
+  }
+
+  return {
+    id: updated.id,
+    status: updated.status,
+    publicToken: updated.publicToken,
     updatedAt: updated.updatedAt.toISOString(),
   }
 }

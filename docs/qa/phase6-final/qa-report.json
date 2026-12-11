@@ -1,0 +1,209 @@
+{
+  "baseUrl": "http://127.0.0.1:4827",
+  "generatedAt": "2026-12-11T20:03:08.825Z",
+  "scenarios": [
+    {
+      "id": "api_login",
+      "name": "API login as seed host",
+      "pass": true,
+      "httpStatus": 200
+    },
+    {
+      "id": "ensure_draft",
+      "name": "Using existing draft invitation event",
+      "pass": true,
+      "eventId": "5d894739-ea9b-4d3f-8620-b8d737d6f74d"
+    },
+    {
+      "id": "browser_login",
+      "name": "Host login via UI",
+      "pass": true
+    },
+    {
+      "id": "host_draft_state",
+      "name": "Invitation page shows draft status",
+      "pass": true,
+      "visible": true
+    },
+    {
+      "id": "draft_public_unavailable",
+      "name": "Draft public URL shows unavailable",
+      "pass": true
+    },
+    {
+      "id": "publish_confirm_optional",
+      "name": "Publish uses window.confirm (optional screenshot skipped)",
+      "pass": true,
+      "confirmObserved": true,
+      "screenshotSkipped": "native confirm blocks Playwright capture in headless Chrome"
+    },
+    {
+      "id": "host_publish",
+      "name": "Publish invitation from host UI",
+      "pass": true
+    },
+    {
+      "id": "event_status_unchanged",
+      "name": "Event status unchanged after publish",
+      "pass": true,
+      "before": "draft",
+      "after": "draft"
+    },
+    {
+      "id": "public_fa_rtl",
+      "name": "Public FA page is RTL",
+      "pass": true
+    },
+    {
+      "id": "public_noindex",
+      "name": "Public HTML contains noindex",
+      "pass": true
+    },
+    {
+      "id": "public_en_ltr",
+      "name": "Public EN page is LTR",
+      "pass": true
+    },
+    {
+      "id": "template_classic-warm",
+      "name": "PATCH template classic-warm",
+      "pass": true,
+      "httpStatus": 200
+    },
+    {
+      "id": "template_garden-soft",
+      "name": "PATCH template garden-soft",
+      "pass": true,
+      "httpStatus": 200
+    },
+    {
+      "id": "template_modern-ink",
+      "name": "PATCH template modern-ink",
+      "pass": true,
+      "httpStatus": 200
+    },
+    {
+      "id": "host_close",
+      "name": "Close invitation from host UI",
+      "pass": true
+    },
+    {
+      "id": "public_reopened",
+      "name": "Public invitation available after reopen",
+      "pass": true
+    },
+    {
+      "id": "host_dark_theme",
+      "name": "Toggle host panel dark theme",
+      "pass": true
+    },
+    {
+      "id": "regression_panel_overview",
+      "name": "Regression open /panel",
+      "pass": true
+    },
+    {
+      "id": "regression_events_list",
+      "name": "Regression open /panel/events",
+      "pass": true
+    },
+    {
+      "id": "regression_event_settings",
+      "name": "Regression open /panel/events/5d894739-ea9b-4d3f-8620-b8d737d6f74d/settings",
+      "pass": true
+    },
+    {
+      "id": "regression_invitation_builder",
+      "name": "Open invitation builder",
+      "pass": true
+    },
+    {
+      "id": "followup_api_login",
+      "name": "Follow-up API login",
+      "pass": true,
+      "httpStatus": 200
+    },
+    {
+      "id": "followup_ensure_draft",
+      "name": "Find or create draft invitation for publish confirm",
+      "pass": true,
+      "created": false,
+      "resetToDraft": true,
+      "eventId": "c79dcb32-15d3-4ea3-b021-1022f3a33550",
+      "httpStatus": 402
+    },
+    {
+      "id": "host_publish_inpage_confirm",
+      "name": "Publish shows in-page confirmation panel (not window.confirm)",
+      "pass": true,
+      "panelVisible": true,
+      "nativeDialogObserved": false
+    },
+    {
+      "id": "content_integrity",
+      "name": "Public page reflects venue change; invitation message unchanged",
+      "pass": true,
+      "patchHttpStatus": 200,
+      "venueVisible": true,
+      "messageUnchanged": true,
+      "venueMarker": "QA Integrity jf75jf"
+    },
+    {
+      "id": "followup_template_modern_ink",
+      "name": "Public modern-ink template shows start-aligned layout",
+      "pass": true,
+      "layoutClassVisible": true
+    },
+    {
+      "id": "followup_viewport_320",
+      "name": "Public invitation viewport 320px without horizontal overflow",
+      "pass": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "followup_viewport_768",
+      "name": "Public invitation viewport 768px without horizontal overflow",
+      "pass": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "followup_host_locale_theme",
+      "name": "Host invitation EN light and FA dark render",
+      "pass": true,
+      "enLight": true,
+      "faDark": true
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    "host-invitation-draft.png",
+    "host-invitation-active.png",
+    "host-publish-controls-light.png",
+    "public-invitation-fa-rtl.png",
+    "public-invitation-en-ltr.png",
+    "public-invitation-mobile-375.png",
+    "public-template-classic-warm.png",
+    "public-template-garden-soft.png",
+    "public-template-modern-ink.png",
+    "public-invitation-closed.png",
+    "public-invitation-reopened.png",
+    "host-publish-controls-dark.png",
+    "host-publish-confirm.png",
+    "public-invitation-mobile-320.png",
+    "public-invitation-tablet-768.png",
+    "host-invitation-en-light.png"
+  ],
+  "publicTokenPrefix": "wXeeva9o…",
+  "eventId": "5d894739-ea9b-4d3f-8620-b8d737d6f74d",
+  "notes": [
+    "Lifecycle confirm (confirm): native window.confirm",
+    "Lifecycle confirm (confirm): native window.confirm",
+    "Lifecycle confirm (confirm): native window.confirm"
+  ],
+  "summary": {
+    "allPassed": true,
+    "failureCount": 0,
+    "screenshotCount": 16
+  },
+  "followUpGeneratedAt": "2026-12-11T20:10:05.756Z"
+}

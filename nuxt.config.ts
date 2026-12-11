@@ -72,7 +72,21 @@ export default defineNuxtConfig({
     '/panel': { ssr: false },
     '/panel/**': { ssr: false },
     '/admin/**': { ssr: false },
-    '/i/**': { swr: 60 },
+    // Unlisted invitations: never SWR-cache Active→Closed transitions as stale public HTML.
+    '/i/**': {
+      ssr: true,
+      headers: {
+        'Cache-Control': 'private, no-store, max-age=0, must-revalidate',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    },
+    '/en/i/**': {
+      ssr: true,
+      headers: {
+        'Cache-Control': 'private, no-store, max-age=0, must-revalidate',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    },
   },
   alias: {
     '#server': serverDir,
