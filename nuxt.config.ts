@@ -87,6 +87,13 @@ export default defineNuxtConfig({
         'X-Robots-Tag': 'noindex, nofollow',
       },
     },
+    '/api/v1/invitations/public/**': {
+      headers: {
+        'Cache-Control': 'private, no-store, max-age=0, must-revalidate',
+        Pragma: 'no-cache',
+        Vary: 'Cookie',
+      },
+    },
   },
   alias: {
     '#server': serverDir,

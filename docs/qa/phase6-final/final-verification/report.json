@@ -1,0 +1,338 @@
+{
+  "baseUrl": "http://127.0.0.1:4827",
+  "generatedAt": "2026-12-11T20:17:38.391Z",
+  "lifecycle": [
+    {
+      "step": "login",
+      "at": "2026-12-11T20:17:39.645Z",
+      "httpStatus": 200,
+      "pass": true
+    },
+    {
+      "step": "prepare_draft",
+      "at": "2026-12-11T20:17:39.907Z",
+      "skipped": false,
+      "priorStatus": "active",
+      "sqlUsed": true,
+      "sqlEventId": "cad263fa-2eb0-4b15-84df-a771f0223a9e",
+      "resetOk": true,
+      "afterStatus": "draft"
+    },
+    {
+      "step": "draft_public",
+      "at": "2026-12-11T20:17:41.338Z",
+      "api": {
+        "httpStatus": 404,
+        "expected": 404,
+        "cache": {
+          "cacheControl": "no-cache",
+          "pragma": "no-cache",
+          "expires": null,
+          "xRobotsTag": null
+        }
+      },
+      "html": {
+        "httpStatus": 200,
+        "unavailable": true,
+        "cache": {
+          "cacheControl": "private, no-store, max-age=0, must-revalidate",
+          "pragma": null,
+          "expires": null,
+          "xRobotsTag": "noindex, nofollow"
+        }
+      }
+    },
+    {
+      "step": "publish",
+      "at": "2026-12-11T20:17:41.389Z",
+      "httpStatus": 200,
+      "status": "active",
+      "publicTokenUnchanged": true
+    },
+    {
+      "step": "active_public",
+      "at": "2026-12-11T20:17:41.470Z",
+      "api": {
+        "httpStatus": 200,
+        "expected": 200,
+        "cache": {
+          "cacheControl": "private, no-store, max-age=0, must-revalidate",
+          "pragma": "no-cache",
+          "expires": null,
+          "xRobotsTag": null
+        }
+      },
+      "html": {
+        "httpStatus": 200,
+        "hasInvitationContent": true,
+        "cache": {
+          "cacheControl": "private, no-store, max-age=0, must-revalidate",
+          "pragma": null,
+          "expires": null,
+          "xRobotsTag": "noindex, nofollow"
+        }
+      },
+      "payloadChecks": {
+        "topLevelOk": true,
+        "noForbiddenTop": true,
+        "noTokenKey": true,
+        "noNestedForbidden": true
+      }
+    },
+    {
+      "step": "close",
+      "at": "2026-12-11T20:17:41.494Z",
+      "httpStatus": 200,
+      "status": "closed",
+      "publicTokenUnchanged": true
+    },
+    {
+      "step": "closed_public",
+      "at": "2026-12-11T20:17:41.625Z",
+      "api": {
+        "httpStatus": 404,
+        "expected": 404,
+        "cache": {
+          "cacheControl": "no-cache",
+          "pragma": "no-cache",
+          "expires": null,
+          "xRobotsTag": null
+        }
+      },
+      "html": {
+        "httpStatus": 200,
+        "unavailable": true,
+        "cache": {
+          "cacheControl": "private, no-store, max-age=0, must-revalidate",
+          "pragma": null,
+          "expires": null,
+          "xRobotsTag": "noindex, nofollow"
+        }
+      }
+    },
+    {
+      "step": "anti_stale_after_close",
+      "at": "2026-12-11T20:17:41.861Z",
+      "statuses": [
+        404,
+        404,
+        404
+      ],
+      "pass": true
+    },
+    {
+      "step": "reopen",
+      "at": "2026-12-11T20:17:41.894Z",
+      "httpStatus": 200,
+      "status": "active",
+      "publicTokenUnchanged": true
+    },
+    {
+      "step": "active_after_reopen",
+      "at": "2026-12-11T20:17:41.974Z",
+      "api": {
+        "httpStatus": 200,
+        "expected": 200,
+        "cache": {
+          "cacheControl": "private, no-store, max-age=0, must-revalidate",
+          "pragma": "no-cache",
+          "expires": null,
+          "xRobotsTag": null
+        }
+      },
+      "rapidStatuses": [
+        200,
+        200,
+        200
+      ],
+      "antiStalePass": true
+    }
+  ],
+  "regression": {
+    "hostGetPublicToken": {
+      "httpStatus": 200,
+      "hasPublicToken": true,
+      "pass": true
+    },
+    "publish": {
+      "httpStatus": 200,
+      "pass": true
+    },
+    "close": {
+      "httpStatus": 200,
+      "pass": true
+    },
+    "reopen": {
+      "httpStatus": 200,
+      "pass": true
+    },
+    "invitationTemplates": {
+      "httpStatus": 200,
+      "count": 3,
+      "pass": true
+    }
+  },
+  "screenshots": [
+    "public-fa-classic-320.png",
+    "public-fa-classic-375.png",
+    "public-fa-classic-390.png",
+    "public-fa-classic-430.png",
+    "public-fa-classic-768.png",
+    "public-fa-classic-1024.png",
+    "public-fa-classic-1440.png",
+    "public-en-garden-375.png",
+    "public-en-garden-1440.png",
+    "public-fa-modern-390.png"
+  ],
+  "screenshotCombinations": [
+    {
+      "id": "public-fa-classic",
+      "locale": "fa-IR",
+      "dir": "rtl",
+      "template": "classic-warm",
+      "pathPrefix": "/i/",
+      "viewports": [
+        320,
+        375,
+        390,
+        430,
+        768,
+        1024,
+        1440
+      ]
+    },
+    {
+      "id": "public-en-garden",
+      "locale": "en",
+      "dir": "ltr",
+      "template": "garden-soft",
+      "pathPrefix": "/en/i/",
+      "viewports": [
+        375,
+        1440
+      ]
+    },
+    {
+      "id": "public-fa-modern",
+      "locale": "fa-IR",
+      "dir": "rtl",
+      "template": "modern-ink",
+      "pathPrefix": "/i/",
+      "viewports": [
+        390
+      ]
+    }
+  ],
+  "overflowChecks": [
+    {
+      "combination": "public-fa-classic",
+      "width": 320,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "pass": true
+    },
+    {
+      "combination": "public-fa-classic",
+      "width": 375,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "pass": true
+    },
+    {
+      "combination": "public-fa-classic",
+      "width": 390,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "pass": true
+    },
+    {
+      "combination": "public-fa-classic",
+      "width": 430,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "pass": true
+    },
+    {
+      "combination": "public-fa-classic",
+      "width": 768,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "pass": true
+    },
+    {
+      "combination": "public-fa-classic",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "pass": true
+    },
+    {
+      "combination": "public-fa-classic",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "pass": true
+    },
+    {
+      "combination": "public-en-garden",
+      "width": 375,
+      "dirLtr": true,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "pass": true
+    },
+    {
+      "combination": "public-en-garden",
+      "width": 1440,
+      "dirLtr": true,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "pass": true
+    },
+    {
+      "combination": "public-fa-modern",
+      "width": 390,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "pass": true
+    }
+  ],
+  "assertions": {
+    "lifecyclePass": false,
+    "hostPublicToken": true,
+    "templatesThree": true,
+    "publicJsonNoToken": true,
+    "allOverflowPass": true
+  },
+  "failures": [
+    "draft_public_api: Cache-Control missing no-store (no-cache)",
+    "closed_public_api: Cache-Control missing no-store (no-cache)"
+  ],
+  "notes": [],
+  "tokenRemovalConfirmation": {
+    "noTokenKeyInPublicJson": true,
+    "expectedTopLevelKeys": [
+      "config",
+      "event",
+      "message",
+      "templateSlug",
+      "title"
+    ],
+    "actualTopLevelKeys": [
+      "config",
+      "event",
+      "message",
+      "templateSlug",
+      "title"
+    ]
+  },
+  "build": null,
+  "typecheck": null,
+  "eventId": "cad263fa-2eb0-4b15-84df-a771f0223a9e",
+  "publicTokenPrefix": "T2V4YEKF…",
+  "summary": {
+    "allPassed": false,
+    "failureCount": 2,
+    "screenshotCount": 10
+  }
+}

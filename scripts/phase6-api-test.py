@@ -13,7 +13,7 @@ from typing import Any
 BASE = "http://127.0.0.1:4827"
 ENV_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 
-EXPECTED_PUBLIC_TOP = frozenset({"token", "title", "message", "templateSlug", "config", "event"})
+EXPECTED_PUBLIC_TOP = frozenset({"title", "message", "templateSlug", "config", "event"})
 EXPECTED_EVENT_KEYS = frozenset(
     {
         "title",

@@ -115,7 +115,6 @@ export interface InvitationLifecycleResult {
 }
 
 export interface PublicInvitation {
-  token: string
   title: string
   message: string | null
   templateSlug: string

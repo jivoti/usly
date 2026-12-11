@@ -12,10 +12,8 @@ export async function getPublicInvitation(token: string): Promise<PublicInvitati
 
   const [row] = await db
     .select({
-      token: invitations.publicToken,
       titleOverride: invitations.titleOverride,
       message: invitations.message,
-      status: invitations.status,
       templateSlug: invitations.templateSlug,
       config: invitations.config,
       eventTitle: events.title,
@@ -41,7 +39,6 @@ export async function getPublicInvitation(token: string): Promise<PublicInvitati
   const config = normalizeInvitationConfig(row.config)
 
   return {
-    token: row.token,
     title: row.titleOverride || row.eventTitle,
     message: row.message,
     templateSlug: row.templateSlug || DEFAULT_INVITATION_TEMPLATE_SLUG,
